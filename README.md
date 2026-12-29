@@ -1,3 +1,31 @@
-# 3rd Coast Solutions website concept
+# 3rd Coast Solutions — website concept
 
-Static website concept prepared for review and optional Netlify hosting. The redesigned source and deployment configuration will follow in the next commit.
+A responsive, six-page static concept for reviewing the 3rd Coast Solutions website direction. The design features original generative vector artwork, locally hosted brand assets, and OFL-licensed Manrope and Inter fonts. No runtime services, tracking, lead collection, CDN assets, or database required.
+
+## Preview
+
+Python 3.9+:
+
+```sh
+python3 src/build.py
+python3 -m http.server 8080 --directory dist
+```
+
+Open http://localhost:8080. The six visitor pages are home, services, approach, use cases, about, and contact. Use cases are explicitly hypothetical illustrations, not case studies or customer results. The contact action links to the existing company's public contact form; the concept does not collect, send or store inquiries.
+
+## Netlify
+
+The included `netlify.toml` runs `python3 src/build.py` and publishes only `dist`. A manual static deploy can use the contents of the built dist folder. No keys or other configuration are required. Every page, plus the Netlify response-header file, requests no search indexing while the concept is shared for review.
+
+## Edit and verify
+
+- `src/build.py`: page templates, shared navigation, public-facing copy and service menu.
+- `src/art.py`: deterministic original SVG terrain illustration.
+- `src/assets/site.css`: layout, responsive styling, motion and typography.
+- `src/assets/site.js`: progressive-enhancement navigation, details expansion and whitelisted contact interest.
+- Assets and font licenses are bundled in `src/assets/`.
+
+Run `python3 tests/check.py` for the clean-build and link/privacy checks. Run `node tests/interactions.cjs` (Node 18+) for the navigation and service interaction tests. Use a real browser to review visual changes before publishing.
+
+Before replacing a production site, approve final brand copy and service scope, verify case-study claims and usage permissions, configure the final contact route and privacy disclosures, test on multiple browsers and devices, and explicitly update indexing directives. This concept makes no changes to company hosting or DNS.
+
