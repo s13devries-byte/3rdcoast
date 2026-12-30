@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 760" fill="none">
  <defs>
-  <path id="monogram" d="M6.80,3.76 L14.64,3.80 L14.43,4.36 L13.86,5.21 L12.09,8.40 L11.73,8.90 L11.73,9.04 L11.98,9.29 L14.21,9.33 L14.57,10.11 L14.57,10.39 L14.71,10.74 L14.71,12.23 L14.36,13.44 L13.79,14.36 L12.83,15.32 L11.84,15.89 L10.92,16.17 L10.49,16.17 L10.42,16.24 L9.50,16.24 L9.43,16.17 L9.07,16.17 L8.15,15.89 L7.16,15.32 L6.52,14.75 L5.63,13.44 L5.35,12.59 L5.39,12.34 L7.37,12.34 L7.62,12.94 L7.83,13.23 L8.51,13.83 L9.29,14.18 L10.35,14.25 L10.42,14.18 L10.92,14.11 L11.70,13.69 L12.16,13.23 L12.44,12.80 L12.72,12.02 L12.72,10.96 L12.58,10.46 L12.16,9.75 L11.63,9.22 L9.32,9.18 L11.16,5.99 L10.92,5.75 L5.74,5.75 L5.70,5.64 L5.78,5.50 L6.80,3.76Z"/>
-  <pattern id="motif" width="208" height="220" patternUnits="userSpaceOnUse">
-   <g fill="none" stroke="#476051" stroke-width=".20" stroke-linejoin="round">
-    <use href="#monogram" transform="translate(-13.2 -9) scale(6.5)" opacity=".87"/>
-    <use href="#monogram" transform="translate(90.8 -9) scale(6.5)" opacity=".66"/>
-    <use href="#monogram" transform="translate(-65.2 101) scale(6.5)" opacity=".74"/>
-    <use href="#monogram" transform="translate(38.8 101) scale(6.5)" opacity=".94"/>
-    <use href="#monogram" transform="translate(142.8 101) scale(6.5)" opacity=".74"/>
+  <path id="monogram" d="M6.8181944 4.3763889H14.6276042L11.5251736 9.7513889H9.2376736L11.1961042 6.365625H5.6668681Z M14.0757083 9.7513889A4.6598264 4.6598264 0 1 1 5.3757431 12.760625H7.4118056A2.6804861 2.6804861 0 1 0 11.5087361 9.7513889Z"/>
+  <pattern id="motif" width="176" height="230" patternUnits="userSpaceOnUse">
+   <g fill="none" stroke-linejoin="round" stroke-width=".32">
+    <use href="#monogram" transform="translate(-44.3 -35) scale(8.8)" stroke="#267340" opacity=".96"/>
+    <use href="#monogram" transform="translate(43.7 -35) scale(8.8)" stroke="#359C51" opacity=".88"/>
+    <use href="#monogram" transform="translate(-88.3 80) scale(8.8)" stroke="#2D8A47" opacity=".91"/>
+    <use href="#monogram" transform="translate(-.3 80) scale(8.8)" stroke="#55BE69" opacity=".98"/>
+    <use href="#monogram" transform="translate(87.7 80) scale(8.8)" stroke="#2D8A47" opacity=".91"/>
    </g>
   </pattern>
-  <linearGradient id="fade"><stop stop-color="#191B25" stop-opacity="0"/><stop offset=".38" stop-color="#fff" stop-opacity=".47"/><stop offset=".67" stop-color="#fff" stop-opacity=".88"/><stop offset="1" stop-color="#fff"/></linearGradient>
+  <linearGradient id="fade"><stop stop-color="#191B25" stop-opacity="0"/><stop offset=".24" stop-color="#fff" stop-opacity=".29"/><stop offset=".48" stop-color="#fff" stop-opacity=".83"/><stop offset=".73" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff"/></linearGradient>
   <mask id="mask"><path d="M0 0H760V760H0Z" fill="url(#fade)"/></mask>
  </defs>
  <path d="M0 0H760V760H0Z" fill="url(#motif)" mask="url(#mask)"/>

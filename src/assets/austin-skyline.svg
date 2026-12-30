@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" fill="none">
+ <title>Austin skyline architectural outline</title>
+ <desc>Stylized original linework of Austin landmarks including the offset block silhouette of the Independent, the narrow spire of 360 Condominiums, the rounded glass crown of the Austonian, and Frost Bank Tower's pointed crown.</desc>
+ <defs>
+  <linearGradient id="silhouette" x1="0" y1="0" x2="1" y2="1">
+   <stop stop-color="#1B282D" stop-opacity=".55"/><stop offset=".6" stop-color="#162921" stop-opacity=".94"/><stop offset="1" stop-color="#17252B" stop-opacity=".92"/>
+  </linearGradient>
+  <linearGradient id="stroke" x1="0" y1="0" x2="1" y2="0">
+   <stop stop-color="#39774B" stop-opacity=".4"/><stop offset=".32" stop-color="#82C998"/><stop offset=".72" stop-color="#B1EDB6"/><stop offset="1" stop-color="#65B77F"/>
+  </linearGradient>
+  <linearGradient id="horizon" x1="0" y1="0" x2="1" y2="0">
+   <stop stop-color="#00C42A" stop-opacity="0"/><stop offset=".2" stop-color="#50BD74" stop-opacity=".4"/><stop offset=".72" stop-color="#91DEA1" stop-opacity=".88"/><stop offset="1" stop-color="#00C42A" stop-opacity=".1"/>
+  </linearGradient>
+ </defs>
+ <!-- Low-distance contextual buildings, softened to keep the landmarks legible. -->
+ <path d="M16 282V254H39V235H66V246H88V228H107V243H129V282M251 282V211H276V182H288V229H302V282M351 282V221H365V173H393V282M470 282V228H493V190H510V282M586 282V227H605V196H621V224H649V282M725 282V185H747V163H772V202H792V282M800 282V237H821V207H849V222H872V252H892V238H924V282" stroke="#6E9F80" stroke-opacity=".41" stroke-width=".85" fill="url(#silhouette)" stroke-linejoin="round"/>
+ <!-- Independent: four recognizably offset cuboid tiers. -->
+ <path d="M137 282V217H145V197H157V142H137V85H156V26H221V85H230V142H213V197H236V217H223V282Z" fill="url(#silhouette)" stroke="url(#stroke)" stroke-width="1.6" stroke-linejoin="round"/>
+ <path d="M156 31H221M157 42H221M157 56H221M157 70H221M137 85H230M137 99H230M137 113H230M137 128H230M157 142H213M157 156H213M157 170H213M157 184H213M145 197H236M145 211H236M137 225H223M137 239H223M137 253H223M137 267H223M170 26V85M187 26V85M204 26V85M155 85V142M174 85V142M192 85V142M211 85V142M174 142V197M192 142V197M158 197V282M181 197V282M203 197V282" stroke="#78B18B" stroke-opacity=".15" stroke-width=".65"/>
+ <!-- 360 Condominiums: thin mast and angular crown. -->
+ <path d="M302 282V137H311V113L316 95L330 85L339 61L348 85L363 95L368 113V138H376V282Z M339 61V22" fill="url(#silhouette)" stroke="url(#stroke)" stroke-width="1.45" stroke-linejoin="round" stroke-linecap="round"/>
+ <path d="M318 114H360M311 137H368M318 150H362M318 165H362M318 180H362M318 195H362M318 210H362M318 225H362M318 240H362M318 255H362M318 270H362M329 138V282M348 138V282M360 138V282" stroke="#78B18B" stroke-opacity=".17" stroke-width=".7"/>
+ <!-- Austonian: elongated elliptical glass crown. -->
+ <path d="M402 282V53Q402 32 412 24Q434 9 456 24Q466 32 466 53V282Z" stroke="url(#stroke)" stroke-width="1.65" fill="url(#silhouette)"/>
+ <path d="M402 50Q434 37 466 50M408 47Q434 35 460 47M414 43V282M426 39V282M442 39V282M454 43V282M402 65H466M402 82H466M402 99H466M402 116H466M402 133H466M402 150H466M402 167H466M402 184H466M402 201H466M402 218H466M402 235H466M402 252H466M402 269H466" stroke="#78B18B" stroke-opacity=".16" stroke-width=".73"/>
+ <!-- Frost Bank Tower: articulated double peak/pyramidal crown. -->
+ <path d="M520 282V145H527V122L544 101L551 78L560 101L569 113L579 101L587 78L594 101L611 122V145H619V282Z" stroke="url(#stroke)" stroke-width="1.6" fill="url(#silhouette)" stroke-linejoin="round"/>
+ <path d="M527 122L548 131L560 101L569 113L579 101L589 131L611 122M527 145H611M544 145V282M560 145V282M577 145V282M594 145V282M532 160H608M532 174H608M532 188H608M532 202H608M532 216H608M532 230H608M532 244H608M532 258H608M532 272H608" stroke="#9DDDAB" stroke-opacity=".23" stroke-width=".8"/>
+ <!-- Additional contemporary tower layers form the eastward horizon. -->
+ <path d="M638 282V164H650V111H663V74H694V62H715V101H721V164H730V282Z" stroke="#78B28A" stroke-opacity=".83" stroke-width="1.25" fill="url(#silhouette)" stroke-linejoin="round"/>
+ <path d="M650 164H721M663 111H715M650 178H721M650 194H721M650 210H721M650 226H721M650 242H721M650 258H721M678 112V282M699 101V282" stroke="#78B18B" stroke-opacity=".15" stroke-width=".65"/>
+ <path d="M782 282V241H799V218H805V196H831V218H840V241H858V282Z M866 282V259H887V246H903V260H926V282" stroke="#78B28A" stroke-opacity=".66" stroke-width="1.05" fill="url(#silhouette)" stroke-linejoin="round"/>
+ <!-- Lady Bird Lake horizon lines. -->
+ <path d="M8 282H949M100 292H893M281 300H738" stroke="url(#horizon)" stroke-width="1.1" stroke-linecap="round"/>
+ <path d="M240 305H913" stroke="#4B8E61" stroke-opacity=".15" stroke-width=".7" stroke-linecap="round"/>
+</svg>
