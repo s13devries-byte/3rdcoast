@@ -1,6 +1,6 @@
 # 3rd Coast Solutions — website concept
 
-A responsive, six-page static concept for reviewing the 3rd Coast Solutions website direction. The design features original generative vector artwork, locally hosted brand assets, and OFL-licensed Manrope and Inter fonts. No runtime services, tracking, lead collection, CDN assets, or database required.
+A responsive, six-page static concept for reviewing the 3rd Coast Solutions website direction. The Signature editorial design features restrained architectural linework, the official brand mark, and locally hosted OFL-licensed Manrope, Inter, Space Grotesk and DM Mono fonts. No runtime services, tracking, lead collection, CDN assets, or database required.
 
 ## Preview
 
@@ -20,7 +20,7 @@ The included `netlify.toml` runs `python3 src/build.py` and publishes only `dist
 ## Edit and verify
 
 - `src/build.py`: page templates, shared navigation, public-facing copy and service menu.
-- `src/art.py`: deterministic original SVG terrain illustration.
+- `src/assets/signature.svg`: original abstract linear brand motif.
 - `src/assets/site.css`: layout, responsive styling, motion and typography.
 - `src/assets/site.js`: progressive-enhancement navigation, details expansion and whitelisted contact interest.
 - Assets and font licenses are bundled in `src/assets/`.

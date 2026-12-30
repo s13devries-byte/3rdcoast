@@ -29,6 +29,8 @@ def audit(d):
   assert all('alt' in a and 'width' in a and 'height' in a for k,a in t.tags if k=='img')
   assert not any(a.get('src','').startswith(('http:','https:','//')) for k,a in t.tags)
   assert 'Website concept for review' in path.read_text()
+  assert len([a for k,a in t.tags if k=='img' and a.get('class')=='brand-mark'])==2
+  assert not any('wordmark' in ref or 'terrain.svg' in ref for k,ref in t.refs)
  assert IDS=={a['id'] for k,a in trees['services/index.html'].tags if k=='details'}
  count=0
  for name,t in trees.items():
@@ -48,6 +50,10 @@ def audit(d):
  assert 'noindex' in files['_headers'].read_text()
  assert files['robots.txt'].read_text().strip()=='User-agent: *\nDisallow:'
  assert 'prefers-reduced-motion' in files['assets/site.css'].read_text()
+ assert 'assets/signature.svg' in files and 'assets/terrain.svg' not in files
+ assert 'A listing is not an integration.' in files['index.html'].read_text()
+ assert 'client-owned commercial workflow' in files['index.html'].read_text()
+ assert all('$' not in files[name].read_text() for name in PAGES)
  for name,f in files.items():
   assert not any(seg.startswith('.') or seg.startswith('__') for seg in f.relative_to(d).parts)
   if f.suffix in ('.html','.css','.js','.svg'):assert '/workspace/' not in f.read_text(),name
