@@ -44,7 +44,24 @@ def process_rows():
  <li><span class="stepnumber">03</span><div><h3>Do the work.</h3><p>Advance promising conversations, negotiate the arrangement, and coordinate execution with the people who will deliver it.</p></div><div class="output"><span>OUTPUT</span>Accountable opportunities &amp; launch plans</div></li>
  <li><span class="stepnumber">04</span><div><h3>Make it yours.</h3><p>Capture the decisions, relationships and workflows so your team can continue to develop the channel.</p></div><div class="output"><span>OUTPUT</span>Client-owned operating knowledge</div></li></ol>'''
 def architecture():
- return '<div class="hero-art" aria-hidden="true"><div class="signature-architecture"></div><span class="art-label">Austin, Texas</span></div>'
+ # Individually phased nested SVG groups. The background itself stays still.
+ # Preserve the exact source contour from the analytical logo restoration.
+ shape = "M6.817 4.376H14.628L11.525 9.751H9.238L11.196 6.365H5.667Z M14.076 9.751A4.660 4.660 0 1 1 5.376 12.761H7.412A2.681 2.681 0 1 0 11.509 9.751Z"
+ pieces=[]
+ for r in range(6):
+  for c in range(9):
+   x=-31+74*c+37*(r%2)
+   y=-19+94*r
+   phase=(r*1.11+c*.49)%6.7
+   duration=4.8+((r*7+c*3)%8)*.28
+   dx=3.0+((r*5+c*2)%5)*1.05
+   dy=-8.0-((r*3+c*5)%5)*1.15
+   alpha=[.22,.29,.26,.32,.25][(r*3+c)%5]
+   peak=[.76,.83,.69,.79,.72][(r+c*2)%5]
+   style=f"--phase:{-phase:.2f}s;--tempo:{duration:.2f}s;--dx:{dx:.2f}px;--dy:{dy:.2f}px;--low:{alpha:.2f};--high:{peak:.2f}"
+   pieces.append(f'<g transform="translate({x} {y})"><g class="hero-glyph" style="{style}"><use href="#hero-monogram" transform="scale(6.6) translate(-5.376 -4.376)"/></g></g>')
+ field=''.join(pieces)
+ return f'<div class="hero-art" aria-hidden="true"><svg class="hero-monograms" viewBox="0 0 560 480" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg" fill="none"><defs><path id="hero-monogram" d="{shape}"/><linearGradient id="hero-pattern-fade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".23" stop-color="#fff" stop-opacity=".60"/><stop offset=".50" stop-color="#fff" stop-opacity=".96"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="hero-pattern-mask"><rect width="560" height="480" fill="url(#hero-pattern-fade)"/></mask></defs><g stroke="#6C9876" stroke-width=".22" stroke-linejoin="round" mask="url(#hero-pattern-mask)">{field}</g></svg><span class="art-label">Austin, Texas</span></div>'
 home=f"""<section class="hero dark"><div class="shell herogrid">
  <div class="hero-copy">{eye("Strategic partnerships &amp; business development")}
  <h1>Build growth<br>you can <strong class="accent">own.</strong></h1>
