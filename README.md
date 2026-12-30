@@ -1,6 +1,6 @@
 # 3rd Coast Solutions — website concept
 
-A responsive, six-page static concept for reviewing the 3rd Coast Solutions website direction. The Signature editorial design features close-packed official brand monograms with slow decorative motion, an original Austin skyline outline, and a reduced-motion static alternative, the precisely restored, resolution-independent official brand mark, and locally hosted OFL-licensed Manrope, Inter, Space Grotesk and DM Mono fonts. No runtime services, tracking, lead collection, CDN assets, or database required.
+A responsive, six-page static concept for reviewing the 3rd Coast Solutions website direction. The Signature editorial design features a restrained fine-outline monogram field adapted from the printed Signature cover, subtle decorative motion, and a reduced-motion static alternative, the precisely restored, resolution-independent official brand mark, and locally hosted OFL-licensed Manrope, Inter, Space Grotesk and DM Mono fonts. No runtime services, tracking, lead collection, CDN assets, or database required.
 
 ## Preview
 

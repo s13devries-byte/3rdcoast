@@ -8,9 +8,9 @@ ROOT=Path(__file__).resolve().parent.parent
 DIST=ROOT/'dist'; ASSET=DIST/'assets'
 ASSET.mkdir(parents=True,exist_ok=True)
 # Exact public branding; only explicitly approved static assets are copied.
-ASSETS=('mark.svg','inter-regular.woff','inter-bold.woff','inter-OFL.txt','manrope-regular.woff','manrope-bold.woff','manrope-OFL.txt','space-grotesk-bold.ttf','space-grotesk-OFL.txt','dm-mono-regular.ttf','dm-mono-OFL.txt','signature.svg','austin-skyline.svg','site.css','site.js')
+ASSETS=('mark.svg','inter-regular.woff','inter-bold.woff','inter-OFL.txt','manrope-regular.woff','manrope-bold.woff','manrope-OFL.txt','space-grotesk-bold.ttf','space-grotesk-OFL.txt','dm-mono-regular.ttf','dm-mono-OFL.txt','signature.svg','site.css','site.js')
 for name in ASSETS: copyfile(ROOT/'src'/'assets'/name,ASSET/name)
-for old in ('terrain.svg','wordmark.png','wordmark-light.png','mark.png'):
+for old in ('terrain.svg','wordmark.png','wordmark-light.png','mark.png','austin-skyline.svg'):
  if (ASSET/old).is_file(): (ASSET/old).unlink()
 routes={'/':'Home','/services/':'Services','/approach/':'Approach','/work/':'Use cases','/about/':'About','/contact/':'Contact'}
 services=[
@@ -44,7 +44,7 @@ def process_rows():
  <li><span class="stepnumber">03</span><div><h3>Do the work.</h3><p>Advance promising conversations, negotiate the arrangement, and coordinate execution with the people who will deliver it.</p></div><div class="output"><span>OUTPUT</span>Accountable opportunities &amp; launch plans</div></li>
  <li><span class="stepnumber">04</span><div><h3>Make it yours.</h3><p>Capture the decisions, relationships and workflows so your team can continue to develop the channel.</p></div><div class="output"><span>OUTPUT</span>Client-owned operating knowledge</div></li></ol>'''
 def architecture():
- return '<div class="hero-art" aria-hidden="true"><div class="signature-architecture"></div><div class="skyline-horizon"></div><span class="skyline-credit"><i></i>Austin, Texas</span></div>'
+ return '<div class="hero-art" aria-hidden="true"><div class="signature-architecture"></div><span class="art-label">Austin, Texas</span></div>'
 home=f"""<section class="hero dark"><div class="shell herogrid">
  <div class="hero-copy">{eye("Strategic partnerships &amp; business development")}
  <h1>Build growth<br>you can <strong class="accent">own.</strong></h1>

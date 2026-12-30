@@ -332,206 +332,116 @@ footer nav a:hover{text-decoration:underline;text-underline-offset:4px}
 
 @media(max-width:360px){.contact-grid h1{font-size:clamp(2.61rem,11.6vw,2.8rem)}}
 
-/* Signature motion: only the decorative dark-panel pattern moves. Content,
-   focus, navigation and controls remain perfectly still. Slow, seamless shifts
-   of tonal light with staggered phases create a restrained premium rhythm. */
-@keyframes signature-breathe {
- 0% {transform:translate3d(0, 0, 0) scale(1.025);opacity:calc(var(--signature-opacity)*.74)}
- 44% {transform:translate3d(-6px, -8px, 0) scale(1.035);opacity:var(--signature-opacity)}
- 100% {transform:translate3d(2px, -13px, 0) scale(1.025);opacity:calc(var(--signature-opacity)*.83)}
-}
-.signature-architecture, .operating::after, .research::after, .closing::after, .approach-hero::after, .contact-hero::after, .about-mark::before {
- transform-origin:right center;animation:signature-breathe 14s ease-in-out infinite alternate;
-}
-.operating::after,.approach-hero::after {animation-delay:-5s}
-.research::after,.closing::after,.contact-hero::after,.about-mark::before {animation-delay:-9s}
-@media(max-width:540px){
- @keyframes signature-breathe {
-  0% {transform:translate3d(0,0,0) scale(1.025);opacity:calc(var(--signature-opacity)*.8)}
-  50% {transform:translate3d(-3px,-5px,0) scale(1.035);opacity:var(--signature-opacity)}
-  100% {transform:translate3d(1px,-7px,0) scale(1.025);opacity:calc(var(--signature-opacity)*.87)}
- }
-}
-@media(prefers-reduced-motion:reduce){
- .signature-architecture,.operating::after,.research::after,.closing::after,.approach-hero::after,.contact-hero::after,.about-mark::before{animation:none!important;transform:none!important;opacity:var(--signature-opacity)}
-}
 
-/* Premium tonal finish: the Signature palette remains intact, but dark
-   sections gain controlled material depth and localized illumination. */
-.masthead{
- background:linear-gradient(112deg,#191b25 4%,#1c202b 74%,#1c252b);
-}
-.navinner{border-bottom-color:rgba(220,225,227,.15)}
+/* A / THE SIGNATURE COVER — a print-led visual system, not a futuristic UI.
+   Quiet warm-white masthead, charcoal cover, measured green rule, restrained
+   fine outline 3s confined to the outer field. All typography stays still. */
+:root{--max:1240px;--paper:#f7f8f5;--rule:#d0d5d1;--dark:#191b25;--dark-rule:#40434c}
+body{background:var(--paper)}
+.masthead{background:var(--paper);color:var(--char)}
+.navinner{height:88px;border-bottom:0;gap:30px}
+.masthead .brand>span{color:var(--char);font-size:clamp(1.08rem,1.52vw,1.42rem)}
+.masthead .brand-mark{width:41px;height:41px}
+#site-nav{gap:clamp(20px,2.8vw,44px)}
+#site-nav>a{color:#343744;font-size:.89rem;font-weight:700}
+#site-nav>a:hover,#site-nav>a[aria-current=page]{color:#12642d}
+#site-nav>a[aria-current=page]:not(.navcta){box-shadow:0 1px 0 #12642d}
+#site-nav .navcta{border:1px solid #20222e;background:#20222e;color:white;border-radius:1px;padding:10px 21px;box-shadow:none}
+#site-nav .navcta:hover,#site-nav .navcta[aria-current=page],#site-nav .navcta:focus-visible{color:white;background:#3a3e4a;border-color:#3a3e4a}
+.masthead :focus-visible{outline-color:#12642d}
 .hero{
- background:
-    radial-gradient(ellipse 68% 106% at 92% 41%,rgba(0,196,42,.078),rgba(0,196,42,.018) 51%,transparent 80%),
-    radial-gradient(ellipse 70% 112% at 73% 25%,#29303c 0,rgba(36,43,54,.66) 32%,transparent 76%),
-    linear-gradient(120deg,#181a24 12%,#191b25 56%,#1e2530 100%);
+ width:min(calc(100% - 2*clamp(12px,2.6vw,46px)),1480px);margin:0 auto;
+ border-bottom:4px solid var(--green);background:#191b25;
 }
-.hero-copy .eyebrow{font-size:.84rem;letter-spacing:.16em}
-.hero h1{font-size:clamp(3.35rem,6.85vw,6.8rem);letter-spacing:-.061em;line-height:1.055}
-.hero-copy>p:not(.eyebrow){max-width:51ch;line-height:1.65}
-.hero-footer{border-top-color:rgba(220,225,227,.17)}
-.hero-footer>div{border-color:rgba(220,225,227,.14)}
-/* A faint diagonal light passes over the outline glyphs only, never the copy. */
-.signature-architecture::after{
- content:"";position:absolute;inset:0;background:inherit;pointer-events:none;
- filter:brightness(1.36) saturate(1.1);mix-blend-mode:screen;opacity:.49;
- mask-image:linear-gradient(124deg,transparent 28%,rgba(0,0,0,.3) 39%,#000 49%,rgba(0,0,0,.3) 59%,transparent 70%);
- mask-size:245% 100%;mask-repeat:no-repeat;mask-position:100% center;
- animation:signature-sheen 16s ease-in-out infinite alternate;
-}
-@keyframes signature-sheen{
- 0%,10%{mask-position:100% center;opacity:.18}
- 43%{opacity:.54}
- 75%,100%{mask-position:0% center;opacity:.29}
-}
-.operating,.research,.approach-hero,.contact-hero,.closing,.geometry-band{
- background:
-   radial-gradient(ellipse at 96% 24%,rgba(0,196,42,.065) 0,transparent 52%),
-   linear-gradient(124deg,#191b25,#1b202a 58%,#202a31)
-}
-.about-mark{
- background:radial-gradient(ellipse at 92% 31%,rgba(0,196,42,.075),transparent 66%),linear-gradient(120deg,#191b25,#202732)
-}
-.research-note,.contact-panel{
- background:linear-gradient(136deg,rgba(45,51,62,.97),rgba(31,35,47,.95));
- border-top:1px solid rgba(255,255,255,.065);
- box-shadow:0 15px 35px rgba(0,0,0,.11)
-}
-.signal-list,.signal-list li{border-color:rgba(220,225,227,.18)}
-.signal-list li{background:linear-gradient(90deg,rgba(25,27,37,.9),rgba(25,27,37,.67))}
-.model+.model,footer .shell,.footer-bottom{border-color:rgba(220,225,227,.14)}
-.statement{background:linear-gradient(138deg,#fff 0,#fafbf9 58%,#f8faf8 100%)}
-.ways{background:linear-gradient(135deg,#fff 0,#fafbf9)}
-.button{min-height:52px;border-radius:6px;transition:color .2s var(--ease),background-color .2s var(--ease),border-color .2s var(--ease),transform .2s var(--ease),box-shadow .2s var(--ease)}
-.primary,#site-nav .navcta{
- color:var(--dark);border:1px solid #0bc633;
- background:linear-gradient(178deg,#11d33c 0%,#00c42a 55%,#00b92a 100%);
- box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 6px 20px rgba(0,0,0,.11);
-}
-.primary:hover,#site-nav .navcta:hover{
- color:var(--dark);background:linear-gradient(178deg,#29e54c,#03ca30);border-color:#29df4b;
- box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 8px 21px rgba(0,0,0,.15);transform:translateY(-1px)
-}
-.primary:active,#site-nav .navcta:active{transform:translateY(1px)}
-#site-nav .navcta{border-radius:6px}
-.ghost{
- color:var(--white);border-color:rgba(220,225,227,.3);
- background:linear-gradient(160deg,rgba(255,255,255,.055),rgba(255,255,255,.015));
- box-shadow:inset 0 1px 0 rgba(255,255,255,.055)
-}
-.ghost:hover{background:rgba(255,255,255,.09);border-color:rgba(220,225,227,.7);transform:translateY(-1px)}
-.bare{box-shadow:none;border-radius:0;border-bottom-color:#adbdaf}
-.bare:hover{transform:translateY(-1px)}
-@media(max-width:800px){
- .hero h1{font-size:clamp(3.65rem,10.7vw,6rem)}
- .hero{background:radial-gradient(ellipse at 99% 30%,rgba(0,196,42,.055),transparent 68%),linear-gradient(125deg,#181a24,#202833)}
- .signature-architecture::after{opacity:.3}
-}
-@media(max-width:540px){
- .hero h1{font-size:clamp(3rem,11.6vw,4.25rem);letter-spacing:-.061em}
- .hero-copy .eyebrow{font-size:.78rem;letter-spacing:.115em}
- .hero-footer>div{border-bottom-color:rgba(220,225,227,.14)}
- .signature-architecture::after{opacity:.2}
-}
-@media(max-width:360px){.hero h1{font-size:clamp(2.66rem,11.7vw,3rem)}}
-@media(prefers-reduced-motion:reduce){
- .signature-architecture::after{animation:none!important;opacity:0!important}
- .button:hover,.button:active,#site-nav .navcta:hover,#site-nav .navcta:active{transform:none}
-}
-/* Let the moving pattern dissolve into the adjacent hairlines instead of
-   cropping hard at the top and bottom of each dark section. */
-.signature-architecture{
- mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 89%,transparent 100%);
-}
-.operating::after,.research::after,.closing::after,.approach-hero::after,.contact-hero::after,.about-mark::before{
- mask-image:linear-gradient(to bottom,transparent 0%,#000 10%,#000 90%,transparent 100%);
-}
-
-/* Signature V4: real 3rd Coast artwork, not a generic background.
-   The close-packed 3s follow the original banner's cadence. The illuminated
-   horizon grounds the visual in Austin without making any claim about clients. */
-.hero{
- background:
-   radial-gradient(ellipse 61% 102% at 86% 51%,rgba(10,121,55,.18) 0,rgba(0,196,42,.05) 40%,transparent 80%),
-   radial-gradient(ellipse 72% 118% at 81% 13%,#28343e 0,rgba(26,36,44,.64) 35%,transparent 79%),
-   linear-gradient(115deg,#191b25 8%,#1b202a 57%,#192c29 100%);
-}
-.hero-art{
- position:absolute;top:0;bottom:0;left:0;right:calc(-1*var(--gutter));z-index:0;pointer-events:none;overflow:hidden;
-}
-.hero-art::before{
- content:"";position:absolute;inset:0 0 0 33%;
- background:linear-gradient(119deg,transparent 26%,rgba(0,196,42,.024) 26.3%,rgba(0,196,42,.07) 59%,transparent 92%);
- mask-image:linear-gradient(to bottom,#000,transparent 96%);pointer-events:none;
-}
-.hero-art .signature-architecture{
- width:min(66%,870px);height:100%;top:0;right:0;z-index:0;--signature-opacity:.98;opacity:var(--signature-opacity);
- background-size:cover;
- mask-image:linear-gradient(to bottom,transparent 0%,#000 8%,#000 66%,rgba(0,0,0,.5) 84%,transparent 100%);
-}
-.hero-art .signature-architecture::after{
- filter:brightness(1.15) saturate(1.1);opacity:.57;
-}
-.skyline-horizon{
- position:absolute;right:0;bottom:30px;width:min(62%,815px);height:clamp(190px,23vw,310px);z-index:1;
- background:url('/assets/austin-skyline.svg') 100% 100% / contain no-repeat;
- mask-image:linear-gradient(90deg,transparent 0%,#000 25%,#000 94%,rgba(0,0,0,.68) 100%);
- opacity:.77;pointer-events:none;
-}
-.skyline-credit{
- position:absolute;right:var(--gutter);bottom:18px;z-index:2;
- font:400 .76rem/1.5 'DM Mono',monospace;text-transform:uppercase;letter-spacing:.125em;color:#a7ceb0;
-}
-.skyline-credit i{display:none}
-.hero .hero-copy{z-index:3}
-.hero .hero-copy h1{font-size:clamp(3.35rem,6.9vw,6.9rem)}
-.hero .hero-copy>p:not(.eyebrow){max-width:48ch}
-.hero-copy .eyebrow{color:#a2efb0}
-.hero-footer{position:relative;z-index:2;background:linear-gradient(90deg,rgba(25,27,37,.22),rgba(25,27,37,.06))}
-.hero-footer strong{color:var(--green)}
-/* Other dark panels inherit the same closer, bolder banner motif but dim it
-   behind their content rather than competing with the primary stage. */
-.operating::after,.research::after,.closing::after,.approach-hero::after,.contact-hero::after{
- width:min(48%,625px);--signature-opacity:.56
-}
-.about-mark::before{--signature-opacity:.72}
-/* No flashing: long fade cycles with deliberately small drift. */
-.signature-architecture,.operating::after,.research::after,.closing::after,.approach-hero::after,.contact-hero::after,.about-mark::before{
- animation-duration:22s;
-}
-.hero-art .signature-architecture::after{animation-duration:24s}
-@media(max-width:1050px){
- .hero-art .signature-architecture{width:64%}
- .skyline-horizon{width:65%;height:clamp(165px,21vw,245px);bottom:32px}
+.hero>.shell{width:min(calc(100% - 2*clamp(34px,5.5vw,87px)),1180px)}
+.herogrid{min-height:clamp(478px,38vw,575px);display:flex;align-items:center;padding-block:clamp(55px,5.8vw,82px)}
+.hero-copy{width:min(69%,790px);position:relative;z-index:2}
+.hero-copy .eyebrow{font-size:.78rem;letter-spacing:.155em;line-height:1.5;margin-bottom:21px;max-width:66ch;color:#91dea1}
+.hero h1{font-size:clamp(3.5rem,6.6vw,6.5rem);font-weight:700;letter-spacing:-.055em;line-height:1.055;max-width:none;text-wrap:initial;margin-bottom:0}
+.hero h1 .accent{color:white}
+.hero h1::after{content:"";display:block;width:58px;height:4px;background:var(--green);margin-top:26px}
+.hero-copy>p:not(.eyebrow){font-size:clamp(1.03rem,1.43vw,1.23rem);max-width:49ch;color:#dce1e3;line-height:1.7;margin-top:23px}
+.actions{gap:17px;align-items:center;margin-top:31px}
+.button{border-radius:1px;padding-inline:21px;min-height:51px;box-shadow:none;transition:color .18s,background .18s,border-color .18s}
+.primary{background:var(--green);border-color:var(--green);color:var(--dark)}
+.primary:hover{background:#39d951;border-color:#39d951}
+.hero .ghost{min-height:48px;padding:0 2px;border-color:transparent;border-bottom:1px solid #81888d;border-radius:0;color:#f1f3f1;gap:14px;box-shadow:none}
+.hero .ghost::after{content:'↗';font-size:1rem;color:#a6e7af}
+.hero .ghost:hover{background:transparent;border-bottom-color:var(--green);color:white}
+.hero-art{position:absolute;right:calc(-1*clamp(34px,5.5vw,87px));top:0;bottom:0;width:35%;z-index:0;overflow:hidden;isolation:isolate;pointer-events:none}
+.hero-art .signature-architecture{position:absolute;width:104%;height:100%;top:0;right:-4%;background:url('/assets/signature.svg') right 46%/auto 100% no-repeat;--signature-opacity:.89;opacity:var(--signature-opacity);mask-image:linear-gradient(to bottom,transparent 0%,#000 9%,#000 82%,transparent 100%);animation:signature-drift 30s ease-in-out infinite alternate;transform-origin:right center;z-index:0}
+@keyframes signature-drift{0%{transform:translate3d(0,0,0);opacity:calc(var(--signature-opacity)*.85)}50%{opacity:var(--signature-opacity)}100%{transform:translate3d(-17px,-10px,0);opacity:calc(var(--signature-opacity)*.96)}}
+.art-label{position:absolute;right:clamp(34px,5.5vw,87px);top:28px;display:block;font:400 .7rem/1.3 'DM Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#9fb4a3;background:#191b25;padding:5px 0 5px 10px}
+.hero-footer{position:relative;z-index:2;grid-template-columns:repeat(3,minmax(0,1fr));padding:24px 0 29px;border-top:1px solid #484b54;gap:0;background:none}
+.hero-footer>div{padding:0 clamp(18px,3vw,38px);gap:3px;border-left:1px solid #484b54;align-items:flex-start}
+.hero-footer>div:first-child{padding-left:0;border-left:0}
+.footer-index{font:400 .72rem/1.45 'DM Mono',monospace;color:#94dca0;letter-spacing:.11em}
+.hero-footer strong{font:700 clamp(1.5rem,2.5vw,2.5rem)/1.13 'Space Grotesk',Inter,sans-serif;letter-spacing:-.041em;color:var(--green)}
+.hero-footer small{font-size:.87rem;line-height:1.45;color:#dce1e3}
+.section{padding-block:clamp(64px,7.3vw,106px)}
+.statement{background:var(--paper)}
+.statement-grid,.feature-intro{grid-template-columns:1.04fr .96fr;align-items:end;gap:clamp(30px,8vw,114px)}
+.statement-grid h2,.feature-intro h2{max-width:18ch;text-wrap:initial}
+.statement-grid>.standfirst{max-width:45ch}
+.disciplines{grid-template-columns:1fr;margin-top:42px;border-top-color:#c9ceca;border-bottom:0}
+.disciplines article,.disciplines article:first-child,.disciplines article:last-child{display:grid;grid-template-columns:100px minmax(0,.9fr) minmax(0,1.1fr) auto;align-items:center;gap:clamp(17px,3vw,38px);padding:26px 0;border:0;border-bottom:1px solid #c9ceca}
+.disciplines .discipline-num{font-size:clamp(2.3rem,4vw,3.65rem);letter-spacing:-.06em}
+.disciplines h3{font-size:clamp(1.45rem,2.25vw,2.2rem);letter-spacing:-.04em}
+.disciplines p{max-width:38ch;font-size:1.01rem}
+.disciplines .button{margin:0;white-space:nowrap}
+.insight{margin-top:36px;border-left:0;border-top:0;padding:15px 0 0;align-items:start;gap:clamp(25px,5vw,75px)}
+.insight>div:first-child{border-left:3px solid var(--green);padding-left:19px}
+.operating,.research,.approach-hero,.contact-hero,.closing,.geometry-band,.about-mark{background:#191b25}
+.operating::after,.research::after,.closing::after,.approach-hero::after,.contact-hero::after,.about-mark::before{background-size:auto 100%;background-position:right center;width:25%;--signature-opacity:.40;opacity:var(--signature-opacity);mask-image:linear-gradient(to bottom,transparent,#000 13%,#000 83%,transparent)}
+.about-mark::before{width:45%;left:auto;--signature-opacity:.58}
+.operating-grid{gap:clamp(33px,8vw,120px)}
+.operating h2 .accent,.approach-hero h1 .accent{color:white}
+.signal-list li{background:#191b25;border-color:#454953}
+.research-note,.contact-panel{background:#252834;box-shadow:none;border-radius:0}
+.engagement-grid{border-block-color:#c9ceca}
+.engagement-grid article{padding-block:34px}
+.closing{border-top-width:4px}
+@media(max-width:1020px){
+ .navinner{height:80px}.hero-copy{width:72%}.hero-art{width:32%}
+ .disciplines article,.disciplines article:first-child,.disciplines article:last-child{grid-template-columns:62px minmax(0,.8fr) minmax(0,1fr) auto;gap:23px}
 }
 @media(max-width:800px){
- .herogrid{display:block;padding-bottom:0}
- .hero .hero-copy h1{font-size:clamp(3.65rem,10.7vw,6rem)}
- .hero-art{position:relative;top:auto;bottom:auto;left:auto;right:auto;width:calc(100% + 2*var(--gutter));height:clamp(205px,32vw,253px);margin-left:calc(-1*var(--gutter));margin-top:25px}
- .hero-art::before{inset:0}
- .hero-art .signature-architecture{width:100%;right:0;top:0;height:100%;--signature-opacity:.76;background-position:center 48%;background-size:cover;mask-image:linear-gradient(to bottom,transparent 0%,#000 7%,#000 52%,rgba(0,0,0,.45) 76%,transparent 100%)}
- .skyline-horizon{width:95%;height:clamp(135px,24vw,180px);bottom:18px;right:0;opacity:.88;mask-image:linear-gradient(90deg,transparent 0%,#000 18%,#000 97%,transparent 100%)}
- .skyline-credit{right:var(--gutter);bottom:10px}
- .operating::after,.research::after,.closing::after,.approach-hero::after,.contact-hero::after{--signature-opacity:.28;width:59%}
+ .navinner{min-height:74px;height:auto;gap:12px}
+ .masthead .brand-mark{width:36px;height:36px}
+ #nav-toggle{border:1px solid #b8beb9;color:var(--char);border-radius:1px}
+ .js #site-nav>a:not(.navcta){border-bottom:1px solid #d3d9d3}
+ #site-nav .navcta{color:white}
+ .hero>.shell{width:calc(100% - 2*clamp(25px,5vw,45px))}
+ .hero-copy{width:83%}.herogrid{min-height:0;padding-block:52px 54px}
+ .hero-art{width:34%;right:calc(-1*clamp(25px,5vw,45px))}.hero-art .signature-architecture{--signature-opacity:.73;mask-image:linear-gradient(to bottom,transparent 0%,#000 10%,#000 55%,transparent 100%)}
+ .art-label{display:none}
+ .hero h1{font-size:clamp(3.5rem,9.5vw,5.85rem)}
+ .hero-copy>p:not(.eyebrow){max-width:47ch}
+ .hero-footer>div{padding-left:14px;padding-right:14px}
+ .hero-footer strong{font-size:clamp(1.45rem,3.6vw,2.2rem)}
+ .hero-footer small{font-size:.83rem}
+ .statement-grid,.feature-intro{grid-template-columns:1fr;gap:23px}
+ .disciplines article,.disciplines article:first-child,.disciplines article:last-child{grid-template-columns:64px minmax(0,1fr) auto;gap:12px 22px;align-items:start}
+ .disciplines .discipline-num{grid-row:1/3}.disciplines p{grid-column:2;grid-row:2}.disciplines .button{grid-column:3;grid-row:1/3;align-self:center}
+ .operating::after,.research::after,.closing::after,.approach-hero::after,.contact-hero::after{--signature-opacity:.24;width:28%}
 }
 @media(max-width:540px){
- .hero .hero-copy h1{font-size:clamp(3rem,11.6vw,4.25rem)}
- .hero-art{height:clamp(165px,46vw,215px);margin-top:18px}
- .hero-art .signature-architecture{--signature-opacity:.84;background-position:50% 47%;background-size:cover}
- .skyline-horizon{width:100%;height:clamp(105px,32vw,148px);bottom:15px;opacity:.93}
- .skyline-credit{font-size:.72rem;bottom:6px}
+ .masthead .brand>span{font-size:1.02rem}.masthead .brand-mark{width:35px;height:35px}
+ .hero{width:calc(100% - 20px)}.hero>.shell{width:calc(100% - 42px)}
+ .herogrid{padding-block:41px 31px}.hero-copy{width:100%}
+ .hero-copy .eyebrow{font-size:.72rem;letter-spacing:.118em;margin-bottom:19px;max-width:30ch}
+ .hero h1{font-size:clamp(2.77rem,10.4vw,4rem);letter-spacing:-.055em;line-height:1.075}
+ .hero h1::after{width:43px;height:3px;margin-top:18px}
+ .hero-copy>p:not(.eyebrow){font-size:1rem;line-height:1.64;margin-top:18px;max-width:40ch}
+ .hero-art{width:45%;right:-21px;top:0;bottom:42%;height:auto}.hero-art .signature-architecture{background-size:auto 100%;--signature-opacity:.42;mask-image:linear-gradient(to bottom,transparent 0%,#000 10%,#000 65%,transparent 100%)}
+ .actions{display:grid;gap:11px;margin-top:23px}.actions .button{min-height:49px}.hero .ghost{width:max-content;margin:auto;min-height:43px}
+ .hero-footer{grid-template-columns:1fr;padding:0}
+ .hero-footer>div,.hero-footer>div:first-child{padding:12px 0;display:grid;grid-template-columns:114px 1fr;gap:6px 12px;align-items:center;border:0;border-bottom:1px solid #40434c}
+ .hero-footer>div:last-child{border:none}.footer-index{font-size:.69rem}.hero-footer strong{font-size:1.2rem}.hero-footer small{font-size:.82rem}
+ .section{padding-block:53px}.disciplines{margin-top:31px}
+ .disciplines article,.disciplines article:first-child,.disciplines article:last-child{grid-template-columns:43px minmax(0,1fr);gap:7px 15px;padding:23px 0}
+ .disciplines .discipline-num{grid-row:1/4;font-size:2.1rem}.disciplines h3{font-size:1.55rem}.disciplines .button{grid-column:2;grid-row:3;justify-self:start;margin-top:2px}
+ .insight{padding:0;margin-top:28px;gap:11px}.insight>div:first-child{padding-left:15px}
 }
-@media(max-width:360px){.hero .hero-copy h1{font-size:clamp(2.66rem,11.7vw,3rem)}}
-@media(prefers-reduced-motion:reduce){
- .hero-art .signature-architecture,.operating::after,.research::after,.closing::after,.approach-hero::after,.contact-hero::after,.about-mark::before{animation:none!important;transform:none!important;opacity:var(--signature-opacity)}
- .hero-art .signature-architecture::after{animation:none!important;opacity:0!important}
-}
-
-/* Give the architectural horizon its own quiet space: the strong upper
-   brand pattern fades away locally before it reaches the skyline roofline. */
-.hero-art .signature-architecture{mask-image:linear-gradient(to bottom,transparent 0%,#000 8%,#000 55%,rgba(0,0,0,.3) 73%,transparent 92%)}
-.skyline-horizon{opacity:.84}
-@media(max-width:800px){.hero-art .signature-architecture{mask-image:linear-gradient(to bottom,transparent 0%,#000 7%,#000 42%,rgba(0,0,0,.3) 66%,transparent 91%)}.skyline-horizon{opacity:.91}}
-@media(max-width:540px){.skyline-horizon{opacity:.93}}
+@media(max-width:360px){.masthead .brand-mark{width:31px;height:31px}.masthead .brand>span{font-size:.95rem}.hero h1{font-size:clamp(2.48rem,10.4vw,2.75rem)}.hero-footer>div,.hero-footer>div:first-child{grid-template-columns:104px 1fr;gap:10px}.hero-footer strong{font-size:1.13rem}}
+@media(prefers-reduced-motion:reduce){.hero-art .signature-architecture{animation:none!important;transform:none!important;opacity:var(--signature-opacity)}}
