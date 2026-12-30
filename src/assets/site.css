@@ -704,3 +704,8 @@ main .button:not(.hero .button):focus-visible{outline-offset:4px;outline-width:3
  .contact-panel,.research-note{padding:22px 19px}
 }
 @media(prefers-reduced-motion:reduce){main .button,.scenario-index a,.service-detail summary{transition:none!important}}
+
+/* V9 / requested longer homepage headline, preserving V8’s approved hero. */
+.hero-mobile-headbreak{display:none}
+@media(min-width:801px){.hero h1{font-size:clamp(2.73rem,5.15vw,4.43rem)}}
+@media(max-width:650px){.hero-mobile-headbreak{display:inline}.hero-desktop-headbreak{display:none}}
