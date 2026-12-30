@@ -51,6 +51,10 @@ def audit(d):
  assert files['robots.txt'].read_text().strip()=='User-agent: *\nDisallow:'
  assert 'prefers-reduced-motion' in files['assets/site.css'].read_text()
  assert 'assets/signature.svg' in files and 'assets/terrain.svg' not in files
+ css=files['assets/site.css'].read_text()
+ motif=files['assets/signature.svg'].read_text()
+ assert 'signature-breathe 14s' in css and 'animation:none!important;transform:none!important' in css
+ assert motif.count('<use href="#monogram"')==5 and 'width="208" height="220"' in motif
  assert 'A listing is not an integration.' in files['index.html'].read_text()
  assert 'client-owned commercial workflow' in files['index.html'].read_text()
  assert all('$' not in files[name].read_text() for name in PAGES)
