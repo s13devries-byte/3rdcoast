@@ -52,16 +52,16 @@ def architecture():
   for c in range(9):
    x=-31+74*c+37*(r%2)
    y=-19+94*r
-   phase=(r*1.11+c*.49)%6.7
-   duration=4.8+((r*7+c*3)%8)*.28
-   dx=3.0+((r*5+c*2)%5)*1.05
-   dy=-8.0-((r*3+c*5)%5)*1.15
-   alpha=[.22,.29,.26,.32,.25][(r*3+c)%5]
-   peak=[.76,.83,.69,.79,.72][(r+c*2)%5]
+   phase=(r*2.17+c*1.13)%13.6
+   duration=11.8+((r*7+c*3)%8)*.56
+   dx=.8+((r*5+c*2)%5)*.30
+   dy=-2.0-((r*3+c*5)%5)*.45
+   alpha=[.28,.32,.29,.34,.30][(r*3+c)%5]
+   peak=[.48,.53,.46,.51,.49][(r+c*2)%5]
    style=f"--phase:{-phase:.2f}s;--tempo:{duration:.2f}s;--dx:{dx:.2f}px;--dy:{dy:.2f}px;--low:{alpha:.2f};--high:{peak:.2f}"
    pieces.append(f'<g transform="translate({x} {y})"><g class="hero-glyph" style="{style}"><use href="#hero-monogram" transform="scale(6.6) translate(-5.376 -4.376)"/></g></g>')
  field=''.join(pieces)
- return f'<div class="hero-art" aria-hidden="true"><svg class="hero-monograms" viewBox="0 0 560 480" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg" fill="none"><defs><path id="hero-monogram" d="{shape}"/><linearGradient id="hero-pattern-fade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".23" stop-color="#fff" stop-opacity=".60"/><stop offset=".50" stop-color="#fff" stop-opacity=".96"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="hero-pattern-mask"><rect width="560" height="480" fill="url(#hero-pattern-fade)"/></mask></defs><g stroke="#6C9876" stroke-width=".22" stroke-linejoin="round" mask="url(#hero-pattern-mask)">{field}</g></svg><span class="art-label">Austin, Texas</span></div>'
+ return f'<div class="hero-art" aria-hidden="true"><svg class="hero-monograms" viewBox="0 0 560 480" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg" fill="none"><defs><path id="hero-monogram" d="{shape}"/><linearGradient id="hero-pattern-fade" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".26" stop-color="#fff" stop-opacity=".08"/><stop offset=".48" stop-color="#fff" stop-opacity=".30"/><stop offset=".77" stop-color="#fff" stop-opacity=".88"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="hero-pattern-mask"><rect width="560" height="480" fill="url(#hero-pattern-fade)"/></mask></defs><g stroke="#60936D" stroke-width=".22" stroke-linejoin="round" mask="url(#hero-pattern-mask)">{field}</g></svg><span class="art-label">Austin, Texas</span></div>'
 home=f"""<section class="hero dark"><div class="shell herogrid">
  <div class="hero-copy">{eye("Strategic partnerships &amp; business development")}
  <h1>Build growth<br>you can <strong class="accent">own.</strong></h1>

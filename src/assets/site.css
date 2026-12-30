@@ -477,8 +477,8 @@ body{background:var(--paper)}
 .hero-glyph{animation:glyph-lift var(--tempo) cubic-bezier(.46,.18,.55,.83) var(--phase) infinite;transform-box:fill-box;transform-origin:center;opacity:var(--low);will-change:transform,opacity}
 @keyframes glyph-lift{
  0%,100%{transform:translate(0,0);opacity:var(--low)}
- 32%{transform:translate(var(--dx),var(--dy));opacity:var(--high)}
- 62%{transform:translate(calc(var(--dx)*-.25),calc(var(--dy)*.33));opacity:calc(var(--high)*.68)}
+ 45%{transform:translate(var(--dx),var(--dy));opacity:var(--high)}
+ 75%{transform:translate(calc(var(--dx)*-.20),calc(var(--dy)*.40));opacity:calc(var(--high)*.83)}
 }
 .art-label{right:var(--gutter);top:22px;background:var(--dark);padding:4px 0 5px 8px;color:#b6d0ba;z-index:4}
 .hero-footer{padding:21px 0 25px;border-top:1px solid #3d4049}
@@ -508,7 +508,7 @@ h3,.disciplines h3,.engagement-grid article h3,.case-steps h3,.principles h3,.in
  .herogrid{min-height:370px;padding-block:43px 42px}
  .hero-copy{width:77%}
  .hero-art{width:48%;right:calc(-1*var(--gutter))}
- .hero-monograms{opacity:.84}
+ .hero-monograms{opacity:.80}
  .hero h1{font-size:clamp(2.75rem,6.35vw,3.7rem);line-height:1.09}
  h1,.intro h1,.approach-hero h1,.about-grid h1,.contact-grid h1{font-size:clamp(2.55rem,5.7vw,3.6rem)}
  h2,.operating h2,.closing h2,.model h2,.service-layout aside h2,.research h2,.case-grid h2,.about-story h2,.contact-panel h2,.statement-grid h2,.feature-intro h2{font-size:clamp(1.9rem,4.45vw,2.55rem)}
@@ -525,7 +525,7 @@ h3,.disciplines h3,.engagement-grid article h3,.case-steps h3,.principles h3,.in
  .hero-copy>p:not(.eyebrow){font-size:1rem;line-height:1.63;margin-top:17px}
  .hero-copy .actions{margin-top:21px;gap:9px}
  .hero-art{position:relative;right:auto;top:auto;bottom:auto;width:calc(100% + 2*var(--gutter));height:124px;margin-left:calc(-1*var(--gutter));margin-top:1px}
- .hero-monograms{opacity:.94;mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 85%,transparent 100%)}
+ .hero-monograms{opacity:.82;mask-image:linear-gradient(to bottom,transparent 0%,#000 12%,#000 85%,transparent 100%)}
  .hero-footer{padding:0}
  .hero-footer strong{font-size:1.14rem}
  .hero-footer small{font-size:.84rem}
@@ -542,5 +542,5 @@ h3,.disciplines h3,.engagement-grid article h3,.case-steps h3,.principles h3,.in
  .hero-footer strong{font-size:1.08rem}
 }
 @media(prefers-reduced-motion:reduce){
- .hero-glyph{animation:none!important;transform:none!important;opacity:.48}
+ .hero-glyph{animation:none!important;transform:none!important;opacity:.38}
 }
