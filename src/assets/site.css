@@ -544,3 +544,163 @@ h3,.disciplines h3,.engagement-grid article h3,.case-steps h3,.principles h3,.in
 @media(prefers-reduced-motion:reduce){
  .hero-glyph{animation:none!important;transform:none!important;opacity:.38}
 }
+
+/* V8 — commercial editorial system. Preserve V7 navigation, hero geometry,
+   logo and animated field. Group every heading with its supporting content. */
+.statement{background:#f6f8f5}
+.ways{background:var(--white);border-top:1px solid #d8ded8}
+.statement-grid,.feature-intro{grid-template-columns:minmax(0,.83fr) minmax(0,1fr);gap:clamp(28px,3.6vw,49px);align-items:center;max-width:1060px}
+.statement-grid h2,.feature-intro h2{max-width:21ch}
+.statement-grid>.standfirst,.feature-intro>p{font-size:clamp(1rem,1.34vw,1.15rem);line-height:1.68;max-width:57ch}
+.statement-grid .eyebrow,.feature-intro .eyebrow{margin-bottom:14px}
+.disciplines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:30px;gap:0;border:1px solid #cdd7cd;border-radius:4px;background:#fff;overflow:hidden}
+.disciplines article,.disciplines article:first-child,.disciplines article:last-child{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 1fr auto;gap:11px;align-items:start;align-content:start;padding:clamp(21px,2.5vw,33px);border:0;border-left:1px solid #d3ddd3;min-width:0}
+.disciplines article:first-child{border-left:0}
+.disciplines .discipline-num{display:block;grid-row:auto;font-size:1.65rem;letter-spacing:-.055em;line-height:1;color:var(--deep);margin-bottom:7px}
+.disciplines h3{grid-column:1;grid-row:2;font-size:clamp(1.32rem,1.7vw,1.65rem);line-height:1.23;letter-spacing:-.03em}
+.disciplines p{grid-column:1;grid-row:3;max-width:38ch;font-size:.99rem;line-height:1.58;margin:0}
+.disciplines .button{grid-column:1;grid-row:4;justify-self:start;align-self:end;margin:4px 0 0;white-space:normal}
+.insight{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(20px,3.1vw,42px);align-items:start;margin-top:24px;padding:24px clamp(22px,2.9vw,36px);background:#edf3ee;border:1px solid #d2ded4;border-left:3px solid var(--green);border-radius:3px}
+.insight>div:first-child{border:0;padding:0}
+.insight h3{max-width:23ch}
+.insight .eyebrow{margin-bottom:9px;font-size:.73rem;letter-spacing:.11em}
+.insight p:not(.eyebrow){font-size:1rem;line-height:1.6}
+.insight .button{margin-top:5px}
+.feature-intro{margin-bottom:29px}
+.engagement-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border:1px solid #cdd7cd;border-radius:4px;overflow:hidden;background:white}
+.engagement-grid article,.engagement-grid article:first-child,.engagement-grid article:last-child{display:flex;flex-direction:column;gap:12px;align-items:flex-start;padding:clamp(23px,3.2vw,39px);border:0;min-width:0}
+.engagement-grid article+article{border-left:1px solid #cdd7cd;background:#f3f7f3}
+.engagement-grid article h3{max-width:none;margin-bottom:0}
+.engagement-grid .eyebrow{font-size:.76rem;letter-spacing:.12em;margin:0;color:var(--deep)}
+.engagement-grid p:not(.eyebrow){max-width:49ch;line-height:1.6;flex:1}
+.engagement-grid .button{margin-top:8px;align-self:flex-start}
+/* intentional compact CTAs: one surface style, real hit area and high contrast. */
+main .button:not(.hero .button){border-radius:5px}
+main .button.primary:not(.hero .button){box-shadow:0 1px 0 #ffffff32 inset,0 3px 9px #14261a0d}
+main .button.outline{background:#fff;color:#185b2b;border:1px solid #9fb3a0;border-radius:5px;min-height:44px;padding:10px 14px;font-size:.84rem;white-space:normal;width:max-content;max-width:100%;text-align:left;transition:background .19s,color .19s,border-color .19s}
+main .button.outline:hover{background:#e8f4e9;border-color:#18672d;color:#113d1d}
+main .button.bare{border-radius:0;padding-inline:0;width:max-content;max-width:100%;min-height:44px;white-space:normal}
+main .button:not(.hero .button):focus-visible{outline-offset:4px;outline-width:3px}
+/* Compact each adjacent module without flattening the existing type or brand. */
+.operating,.research{padding-block:clamp(48px,5.4vw,78px)}
+.operating-grid,.research-grid{gap:clamp(30px,4.2vw,58px)}
+.operating p:not(.eyebrow){margin-top:17px;max-width:49ch}
+.operating .button{margin-top:19px}
+.signal-list li{padding-block:16px;grid-template-columns:43px 1fr;gap:13px}
+.closewrap{padding-block:clamp(45px,5.45vw,76px);gap:clamp(28px,4vw,52px)}
+.closing h2{max-width:24ch}
+.intro,.approach-hero,.about-hero,.contact-hero{padding-block:clamp(48px,5.3vw,74px)}
+.intro-bottom{align-items:center;justify-content:flex-start;gap:clamp(20px,3.1vw,42px);margin-top:20px}
+.intro-bottom>p{max-width:53ch}
+.geometry-band>.shell{gap:clamp(26px,4.4vw,55px);padding-block:clamp(32px,4.2vw,49px)}
+.model+.model{padding-left:clamp(26px,4.4vw,55px)}
+.model{gap:13px}
+.service-layout{grid-template-columns:minmax(190px,.60fr) minmax(0,1.4fr);gap:clamp(29px,4.2vw,55px)}
+.service-layout aside nav a{padding-inline:8px;transition:background .18s,color .18s}
+.service-layout aside nav a:hover{background:#e8f2e9;color:var(--deep);text-decoration:none}
+.service-detail summary{padding:20px 10px;gap:13px;transition:background .18s}
+.service-detail summary:hover,.service-detail[open] summary{background:#edf3ee}
+.service-detail summary:focus-visible{outline-offset:-3px}
+.detail-content{padding:4px 35px 24px 65px}
+.deliverable{border-radius:2px}
+.process-list{margin-top:24px}
+.process-list li{grid-template-columns:62px minmax(0,1fr) minmax(0,.63fr);gap:clamp(20px,2.7vw,38px);padding:27px 0}
+.output{padding:13px 15px;background:#edf3ee;border-left:3px solid var(--green);border-radius:2px;line-height:1.5}
+.output span{font-size:.72rem;margin-bottom:5px}
+.research-note,.contact-panel{padding:clamp(22px,2.9vw,37px);border-radius:3px}
+/* Use Cases: compact two-route index is the above-the-fold visual, not invented proof. */
+.work-intro{background:#f6f8f5}
+.work-intro-grid{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,.93fr);gap:clamp(27px,4vw,56px);align-items:center}
+.work-intro-copy h1{max-width:17ch;text-wrap:balance;line-height:1.075;margin:0 0 19px}
+.work-intro-copy>p:not(.eyebrow){max-width:53ch;font-size:clamp(1rem,1.32vw,1.16rem);line-height:1.65}
+.scenario-index{display:block;padding:clamp(22px,2.8vw,37px);border-left:3px solid var(--green);border-radius:3px;position:relative;isolation:isolate;overflow:hidden}
+.scenario-index::before{content:"";position:absolute;inset:0;z-index:-1;background:url('/assets/signature.svg') right center/auto 100% no-repeat;opacity:.12;pointer-events:none}
+.scenario-index .eyebrow{font-size:.74rem;letter-spacing:.12em;margin-bottom:15px}
+.scenario-index a{display:grid;grid-template-columns:39px minmax(0,1fr);align-items:center;gap:13px;min-height:78px;border-top:1px solid #454a54;padding:15px 0;color:#fff;text-decoration:none;transition:background .18s,color .18s}
+.scenario-index a:last-child{border-bottom:1px solid #454a54}
+.scenario-index a:hover{background:#26382f;color:#d9f6de}
+.scenario-index a:focus-visible{outline-offset:3px;outline-color:var(--mint)}
+.scenario-number{font:700 1.55rem/1 'Space Grotesk',Inter,sans-serif;letter-spacing:-.045em;color:var(--mint)}
+.scenario-index strong{font:700 1.06rem/1.35 Manrope,Inter,sans-serif;display:block}
+.scenario-index small{display:block;color:#c5cec8;font-size:.84rem;line-height:1.45;margin-top:5px}
+.usecase{scroll-margin-top:24px;padding-block:clamp(42px,5.2vw,71px)}
+.case-grid{grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);gap:clamp(29px,4.3vw,56px);align-items:start}
+.case-grid h2{margin-bottom:15px}
+.case-grid .standfirst{font-size:clamp(1rem,1.45vw,1.16rem);line-height:1.65}
+.case-grid .button{margin-top:13px}
+.case-steps li{padding:18px 0;grid-template-columns:37px minmax(0,1fr);gap:14px}
+.case-steps h3{margin-bottom:5px}
+.about-grid,.contact-grid{gap:clamp(30px,4.2vw,60px);align-items:center}
+.about-story{grid-template-columns:minmax(0,.90fr) minmax(0,1.1fr);gap:clamp(30px,4vw,54px)}
+.about-mark{min-height:280px;max-height:330px;aspect-ratio:1.45}
+.about-mark>img{max-width:165px}
+.principles>.shell{padding-block:32px}
+.principles article{padding-inline:24px}
+.contact-panel ol{margin:20px 0}
+.contact-panel li{padding-block:13px}
+@media(max-width:1020px){
+ .disciplines article,.disciplines article:first-child,.disciplines article:last-child{padding:23px 19px}
+ .disciplines h3{font-size:1.36rem}
+ .disciplines p{font-size:.94rem}
+ .statement-grid,.feature-intro{gap:30px}
+ .work-intro-grid{gap:30px}
+ .scenario-index{padding:24px 21px}
+ .scenario-index a{grid-template-columns:32px 1fr;gap:10px}
+ .scenario-index strong{font-size:1rem}
+}
+@media(max-width:800px){
+ .statement-grid,.feature-intro,.insight,.operating-grid,.research-grid,.service-layout,.case-grid,.about-story,.about-grid,.contact-grid,.work-intro-grid{grid-template-columns:minmax(0,1fr);gap:21px}
+ .statement-grid h2,.feature-intro h2{max-width:none}
+ .statement-grid .eyebrow,.feature-intro .eyebrow{margin-bottom:11px}
+ .disciplines{grid-template-columns:1fr;margin-top:23px}
+ .disciplines article,.disciplines article:first-child,.disciplines article:last-child{grid-template-columns:45px minmax(0,1fr) auto;grid-template-rows:auto auto;gap:7px 17px;align-items:start;padding:20px 23px;border:0;border-top:1px solid #d3ddd3}
+ .disciplines article:first-child{border-top:0}
+ .disciplines .discipline-num{grid-row:1/3;grid-column:1;margin:0;padding-top:3px}
+ .disciplines article h3{grid-column:2;grid-row:1}
+ .disciplines article p{grid-column:2;grid-row:2;max-width:46ch}
+ .disciplines .button{grid-column:3;grid-row:1/3;align-self:center;justify-self:end;margin:0}
+ .insight{gap:13px;margin-top:20px;padding:19px 22px}
+ .feature-intro{margin-bottom:23px}
+ .intro-bottom{flex-direction:column;align-items:flex-start;gap:18px}
+ .process-list li{grid-template-columns:53px minmax(0,1fr);gap:10px 20px;align-items:start}
+ .process-list .output{grid-column:2;max-width:420px}
+ .work-intro-copy h1{max-width:20ch}
+ .scenario-index{max-width:620px;padding:23px}
+ .scenario-index a{grid-template-columns:38px 1fr}
+ .about-mark{max-width:620px;min-height:240px}
+}
+@media(max-width:540px){
+ .statement-grid,.feature-intro{gap:14px}
+ .statement-grid .eyebrow,.feature-intro .eyebrow{margin-bottom:9px}
+ .disciplines article,.disciplines article:first-child,.disciplines article:last-child{grid-template-columns:34px minmax(0,1fr);grid-template-rows:auto auto auto;gap:5px 11px;padding:17px 15px}
+ .disciplines .discipline-num{grid-row:1/4;font-size:1.38rem}
+ .disciplines article h3{font-size:1.27rem}
+ .disciplines article p{line-height:1.56}
+ .disciplines .button{grid-column:2;grid-row:3;justify-self:start;align-self:start;margin-top:6px}
+ .insight{padding:17px 16px;gap:10px}
+ .insight .eyebrow{font-size:.70rem}
+ .engagement-grid{grid-template-columns:1fr}
+ .engagement-grid article,.engagement-grid article:first-child,.engagement-grid article:last-child{padding:22px 19px;gap:10px}
+ .engagement-grid article+article{border-left:0;border-top:1px solid #cdd7cd}
+ .engagement-grid .button{margin-top:5px}
+ .intro,.approach-hero,.about-hero,.contact-hero{padding-block:39px}
+ .work-intro-copy h1{margin-bottom:14px}
+ .work-intro-grid{gap:19px}
+ .scenario-index{padding:20px 17px}
+ .scenario-index a{grid-template-columns:29px minmax(0,1fr);gap:11px;min-height:69px;padding:12px 0}
+ .scenario-index strong{font-size:.97rem}
+ .scenario-index small{font-size:.81rem}
+ .scenario-number{font-size:1.35rem}
+ .geometry-band>.shell{gap:23px;padding-block:27px}
+ .model+.model{padding:23px 0 0}
+ .service-detail summary{padding:17px 7px;gap:9px}
+ .detail-content{padding:0 9px 22px 45px}
+ .process-list li{grid-template-columns:34px minmax(0,1fr);gap:10px 13px;padding:22px 0}
+ .process-list .output{padding:11px 12px}
+ .signal-list li{grid-template-columns:32px 1fr;gap:10px}
+ .about-mark{min-height:0;max-height:270px;aspect-ratio:1.24}
+ .principles>.shell{padding-block:11px}
+ .principles article,.principles article:first-child,.principles article:last-child{padding:19px 0}
+ .contact-panel,.research-note{padding:22px 19px}
+}
+@media(prefers-reduced-motion:reduce){main .button,.scenario-index a,.service-detail summary{transition:none!important}}
