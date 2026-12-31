@@ -5,7 +5,7 @@ from urllib.parse import urlsplit, unquote, parse_qs
 from collections import Counter
 import shutil, tempfile, subprocess, sys
 ROOT=Path(__file__).resolve().parents[1]
-PAGES={'index.html',*(s+'/index.html' for s in ('services','approach','work','about','contact','work/case-study','work/case-study/read','services/partner-channel-development','services/outsourced-business-development','insights/referral-vs-integration'))}
+PAGES={'index.html','austin-preview/index.html',*(s+'/index.html' for s in ('services','approach','work','about','contact','work/case-study','work/case-study/read','services/partner-channel-development','services/outsourced-business-development','insights/referral-vs-integration'))}
 IDS={'growth-strategy','channel-development','direct-gtm','partner-launch','embedded-team','ai-enablement'}
 class Tree(HTMLParser):
  def __init__(self):
@@ -60,6 +60,14 @@ def audit(d):
  assert 'glyph-lift' in css and 'prefers-reduced-motion:reduce' in css
  assert '.hero-glyph' in css and 'animation:none!important;transform:none!important' in css and 'mask-image:linear-gradient(to bottom' in css
  assert files['index.html'].read_text().count('class="hero-glyph"')==54 and 'hero-monograms' in files['index.html'].read_text()
+ home=files['index.html'].read_text()
+ variant=files['austin-preview/index.html'].read_text()
+ assert 'austin-preview.css' not in home
+ assert all('austin-preview.css' not in files[name].read_text() for name in PAGES-{'austin-preview/index.html'})
+ assert variant.split('<body class="home-page austin-preview">')[1]==home.split('<body class="home-page">')[1]
+ assert variant.count('class="hero-glyph"')==54
+ assert '/assets/austin-preview.css' in variant and 'href="/austin-preview/"' not in home
+ assert 'austin-waterfront.webp' in files['assets/austin-preview.css'].read_text()
  assert motif.count('<use href="#monogram"')==5 and 'width="168" height="182"' in motif
  assert 'Featured case study' in files['index.html'].read_text() and 'A listing is not an integration' in files['work/index.html'].read_text()
  assert 'client-owned commercial workflow' in files['index.html'].read_text()
@@ -81,6 +89,6 @@ with tempfile.TemporaryDirectory(prefix='coast-build-test-') as path:
  first=audit(t/'dist')
  subprocess.run([sys.executable,str(t/'src/build.py')],check=True,stdout=subprocess.DEVNULL)
  assert first==audit(t/'dist')
- print(f'PASS: clean reproducible build: ten content pages + one legacy redirect; {first[0]} files and {first[1]} local links/assets; no collection, no hidden page, no external script, noindex and clear concept label.')
+ print(f'PASS: clean reproducible build: ten content pages + one legacy redirect + one isolated homepage preview; {first[0]} files and {first[1]} local links/assets; no collection, no hidden page, no external script, noindex and clear concept label.')
 if (ROOT/'dist').exists(): print('Current dist:',audit(ROOT/'dist'))
 

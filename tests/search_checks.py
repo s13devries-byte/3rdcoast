@@ -8,6 +8,7 @@ BASE='https://3rdcoastsolutions.com'
 P={'/','/services/','/approach/','/about/','/contact/','/services/partner-channel-development/','/services/outsourced-business-development/','/insights/referral-vs-integration/'}
 EXCLUDED={'/work/','/work/case-study/read/'}
 ALIAS='/work/case-study/'
+EXPERIMENT='/austin-preview/'
 class Doc(HTMLParser):
  def __init__(self,data):
   super().__init__();self.metadata={};self.rel={};self.graph=[];self.title='';self.current='';self.st=False;self.text=[];self.crumbs=[];self.in_crumbs=False;self.parse(data)
@@ -37,7 +38,7 @@ def run(dest,*opts,okay=True,env=None):
  assert (proc.returncode==0)==okay,(opts,proc.stderr)
 def inspect(d,prod):
  titles=[];desc=[]
- for path in sorted(P|EXCLUDED|{ALIAS}):
+ for path in sorted(P|EXCLUDED|{ALIAS}|({EXPERIMENT} if not prod else set())):
   raw=(d/path.strip('/')/'index.html').read_text();p=Doc(raw);titles.append(p.title);robots=p.metadata['robots']
   if path==ALIAS:
    assert '0;url=/work/' in raw and 'noindex' in robots;continue
@@ -61,6 +62,8 @@ def inspect(d,prod):
  reader=Doc((d/'work/case-study/read/index.html').read_text());assert len(' '.join(reader.text).split())>415
  assert (d/'_redirects').read_text().splitlines()==['/work/case-study/  /work/  301!']
  if prod:
+  assert not (d/'austin-preview').exists() and not (d/'assets/austin-preview.css').exists()
+  assert EXPERIMENT not in ''.join(p.read_text() for p in d.rglob('*.html'))
   tree=ET.parse(d/'sitemap.xml'); locs={e.text for e in tree.iter('{http://www.sitemaps.org/schemas/sitemap/0.9}loc')};assert locs=={BASE+p for p in P},locs
   assert BASE+'/sitemap.xml' in (d/'robots.txt').read_text(); h=(d/'_headers').read_text()
   assert '/assets/3rd-Coast-Case-Study-Preview.pdf\n  X-Robots-Tag: noindex' in h
@@ -69,6 +72,8 @@ with tempfile.TemporaryDirectory(prefix='3cs-seo-') as td:
  t=Path(td);preview=t/'preview';launch=t/'launch'
  opts=['--production','--canonical-origin',BASE,'--verified-domain','3rdcoastsolutions.com','--contact-url','https://intake.example.org/test','--verified-contact-url','https://intake.example.org/test']
  run(preview);inspect(preview,False)
+ # Reuse a directory that previously contained the design preview.
+ run(launch);inspect(launch,False)
  run(launch,*opts);inspect(launch,True)
  # Ineligible environments and old self-link cannot accidentally turn the preview into an indexed site.
  run(t/'bad1','--production',okay=False);run(t/'bad2','--canonical-origin',BASE,okay=False)
@@ -79,4 +84,4 @@ with tempfile.TemporaryDirectory(prefix='3cs-seo-') as td:
  run(ROOT/'dist',*opts,okay=False)
  run(launch);inspect(launch,False)
  assert not (launch/'sitemap.xml').exists()
- print('PASS: preview + launch + preview rollback; 10 content pages, alias, unique tags, visible/machine breadcrumbs, accessible reader, canonical and sitemap coverage, seven blocked unsafe configurations; no public deployment.')
+ print('PASS: preview + launch + preview rollback; 10 content pages, alias, isolated/noindex visual preview, unique tags, visible/machine breadcrumbs, accessible reader, canonical and sitemap coverage, seven blocked unsafe configurations; no public deployment.')

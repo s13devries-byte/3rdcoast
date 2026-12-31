@@ -124,6 +124,23 @@ reader=reader.replace('<div class="case-reader-pages"',(ROOT/'src'/'reader_text.
 page('/work/case-study/read/','Read the case study','Online two-page branded case study preview. Client details and results pending approval.',reader,'case-reader-page')
 for _path,_builder in buyer_pages.PAGES.items():
  _title,_desc,_=buyer_pages.META[_path];page(_path,_title,_desc,_builder(),'buyer-page')
+# Alternate hero is a preview-only copy of the unchanged homepage.
+# Emit its isolated CSS and HTML only in the review build. Always remove
+# precisely our generated experiment files if reusing a production output.
+variant_path=DIST/'austin-preview'
+variant_css=ASSET/'austin-preview.css'
+if CFG.production:
+ (variant_path/'index.html').unlink(missing_ok=True)
+ if variant_path.is_dir() and not any(variant_path.iterdir()): variant_path.rmdir()
+ variant_css.unlink(missing_ok=True)
+else:
+ copyfile(ROOT/'src/assets/austin-preview.css',variant_css)
+ variant_path.mkdir(parents=True,exist_ok=True)
+ variant=(DIST/'index.html').read_text(encoding='utf-8')
+ variant=variant.replace('<body class="home-page">','<body class="home-page austin-preview">',1)
+ variant=variant.replace('</head>','<link rel="stylesheet" href="/assets/austin-preview.css"></head>',1)
+ variant=variant.replace(search_head(CFG,'/',*TITLES['/']),search_head(CFG,'/austin-preview/','Austin Homepage Design Preview','Alternate visual preview of the 3rd Coast Solutions homepage with an understated Austin waterfront background.'),1)
+ (variant_path/'index.html').write_text(variant,encoding='utf-8')
 search_outputs(CFG,DIST,BUILT_PATHS)
 print(f'Built {len(BUILT_PATHS)} content pages and one exact legacy redirect ({"production" if CFG.production else "noindex preview"}).')
 

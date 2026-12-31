@@ -13,6 +13,10 @@ The 10 content pages include two buyer-facing service pages and a decision guide
 
 Every default build sets page robots metadata and a global Netlify `X-Robots-Tag` to noindex, nofollow, noarchive. Crawling is allowed so robots can see the directives. Preview has no sitemap, canonical URLs or search submission. **Noindex is not access control**; keep confidential material elsewhere. Open Graph uses a branded 1200×630 social image. No third-party beacon or speculative schema.
 
+### Optional Austin homepage preview
+
+Open http://localhost:8080/austin-preview/ to compare the same original homepage with a faint, desaturated waterfront photo behind the animated brand marks. The original homepage HTML and shared styles remain unchanged. This alternate is intentionally unlinked from the navigation and noindex. It uses a single variant-only CSS file, omitted along with the route from production builds even when reusing a previously built preview output.
+
 ## Approved production build (never automatic)
 
 Only after the real corporate host and inquiry destination are verified by the owner and ready for the cutover, run **locally** with a separate output directory. Set the placeholders to the exact approved production hostname (apex or www) and verified external intake URL. This build command performs no DNS changes, deployment, Search Console submission or inquiry submission:

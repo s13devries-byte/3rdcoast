@@ -1,0 +1,33 @@
+/* Alternate homepage only. Keep the original slate, typography, logo,
+   exact moving monograms, and all interactive elements untouched. */
+.austin-preview .hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background:url('/assets/austin-waterfront.webp') center 55% / cover no-repeat;
+  filter:grayscale(1) brightness(.86);
+  opacity:.14;
+  /* Fade the photograph into the original charcoal; more of the texture
+     lives behind the signature on the right than behind the copy. */
+  mask-image:linear-gradient(90deg,transparent 0%,transparent 20%,rgba(0,0,0,.12) 38%,rgba(0,0,0,.65) 58%,#000 84%),
+             linear-gradient(180deg,transparent 0%,#000 17%,#000 73%,transparent 100%);
+  mask-composite:intersect;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0%,transparent 20%,rgba(0,0,0,.12) 38%,rgba(0,0,0,.65) 58%,#000 84%),
+                     linear-gradient(180deg,transparent 0%,#000 17%,#000 73%,transparent 100%);
+  -webkit-mask-composite:source-in;
+}
+@media(max-width:540px) {
+  /* Leave mobile text largely on the original slate; the waterfront
+     emerges gently behind the separate, lower monogram field. */
+  .austin-preview .hero::before {
+    background-position:62% 61%;
+    background-size:auto 85%;
+    opacity:.12;
+    mask-image:linear-gradient(180deg,transparent 0%,transparent 25%,rgba(0,0,0,.17) 42%,#000 67%,#000 76%,transparent 100%);
+    -webkit-mask-image:linear-gradient(180deg,transparent 0%,transparent 25%,rgba(0,0,0,.17) 42%,#000 67%,#000 76%,transparent 100%);
+    mask-composite:add;
+    -webkit-mask-composite:source-over;
+  }
+}
