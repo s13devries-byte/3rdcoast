@@ -21,7 +21,7 @@ services=[
  ('embedded-team','Embedded Growth Team','Give the channel an owner','Bring in an operating team that can source and qualify partners, structure deals, coordinate launch and manage ongoing relationships.','Visible progress, account plans, playbooks and client-owned relationship context.'),
  ('ai-enablement','Commercial Systems & AI','Build a client-owned workflow','Build a focused research, account qualification or commercial workflow on tools your team already uses, with human review.','A documented, tested workflow, reusable skills and training for the person who will own it.')]
 def brand(light=True):
- return '<a href="/" class="brand" aria-label="3rd Coast Solutions home"><img class="brand-mark" src="/assets/mark.svg" alt="" width="288" height="288"><span>3rd Coast Solutions</span></a>'
+ return '<a href="/" class="brand" aria-label="3rd Coast Solutions home"><img class="brand-mark" src="/assets/mark.svg" alt="" width="288" height="288"><span><span class="brand-numeral">3</span>rd Coast Solutions</span></a>'
 def nav(path):
  return f'<header class="masthead"><div class="shell navinner">{brand()}<button id="nav-toggle" aria-controls="site-nav" aria-expanded="false" type="button" hidden>Menu <span aria-hidden="true">≡</span></button><nav id="site-nav" aria-label="Primary navigation">'+''.join(f'<a href="{url}"'+(' aria-current="page"' if path==url else '')+f'>{name}</a>' for url,name in list(routes.items())[1:-1])+f'<a class="navcta" href="/contact/"'+(' aria-current="page"' if path=='/contact/' else '')+'>Let’s talk</a></nav></div></header>'
 def foot():
