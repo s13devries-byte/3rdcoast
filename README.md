@@ -1,6 +1,6 @@
 # 3rd Coast Solutions — website concept
 
-A responsive, six-page static concept for reviewing the 3rd Coast Solutions website direction. The Signature editorial design features a restrained fine-outline monogram field adapted from the printed Signature cover, subtle decorative motion, and a reduced-motion static alternative, the precisely restored, resolution-independent official brand mark, and locally hosted OFL-licensed Manrope, Inter, Space Grotesk and DM Mono fonts. No runtime services, tracking, lead collection, CDN assets, or database required.
+A responsive, seven-page static concept for reviewing the 3rd Coast Solutions website direction. The Signature editorial design features a restrained fine-outline monogram field adapted from the printed Signature cover, subtle decorative motion, and a reduced-motion static alternative, the precisely restored, resolution-independent official brand mark, and locally hosted OFL-licensed Manrope, Inter, Space Grotesk and DM Mono fonts. No runtime services, tracking, lead collection, CDN assets, or database required.
 
 ## Preview
 
@@ -11,7 +11,7 @@ python3 src/build.py
 python3 -m http.server 8080 --directory dist
 ```
 
-Open http://localhost:8080. The six visitor pages are home, services, approach, use cases, about, and contact. Use cases are explicitly hypothetical illustrations, not case studies or customer results. The contact action links to the existing company's public contact form; the concept does not collect, send or store inquiries.
+Open http://localhost:8080. The seven visitor pages are home, services, approach, use cases, editorial case study preview, about, and contact. Use cases are explicitly hypothetical illustrations. The case study preview contains generic process copy only; client-specific identity, results, and downloadable case study are intentionally excluded pending release approval. The contact action links to the existing company's public contact form; the concept does not collect, send or store inquiries.
 
 ## Netlify
 

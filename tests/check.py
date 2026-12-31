@@ -5,7 +5,7 @@ from urllib.parse import urlsplit, unquote, parse_qs
 from collections import Counter
 import shutil, tempfile, subprocess, sys
 ROOT=Path(__file__).resolve().parents[1]
-PAGES={'index.html',*(s+'/index.html' for s in ('services','approach','work','about','contact'))}
+PAGES={'index.html',*(s+'/index.html' for s in ('services','approach','work','about','contact','work/case-study'))}
 IDS={'growth-strategy','channel-development','direct-gtm','partner-launch','embedded-team','ai-enablement'}
 class Tree(HTMLParser):
  def __init__(self):
@@ -65,6 +65,9 @@ def audit(d):
   assert not any(seg.startswith('.') or seg.startswith('__') for seg in f.relative_to(d).parts)
   if f.suffix in ('.html','.css','.js','.svg'):assert '/workspace/' not in f.read_text(),name
  assert not (d/'review').exists()
+ preview=files['work/case-study/index.html'].read_text()
+ assert 'pending approval for publication' in preview and 'not a statement of client performance' in preview
+ assert all(term not in files[name].read_text() for name in PAGES for term in ('360 Legal','Swyft Filings','Trademark Engine','SixFifty','Paychex','$2.16M','$1.9M','$769K'))
  return len(files),count
 with tempfile.TemporaryDirectory(prefix='coast-build-test-') as path:
  t=Path(path);shutil.copytree(ROOT/'src',t/'src',ignore=shutil.ignore_patterns('__pycache__'))
@@ -72,6 +75,6 @@ with tempfile.TemporaryDirectory(prefix='coast-build-test-') as path:
  first=audit(t/'dist')
  subprocess.run([sys.executable,str(t/'src/build.py')],check=True,stdout=subprocess.DEVNULL)
  assert first==audit(t/'dist')
- print(f'PASS: six page clean reproducible build; {first[0]} files and {first[1]} local links/assets; no collection, no hidden page, no external script, noindex and clear concept label.')
+ print(f'PASS: seven page clean reproducible build; {first[0]} files and {first[1]} local links/assets; no collection, no hidden page, no external script, noindex and clear concept label.')
 if (ROOT/'dist').exists(): print('Current dist:',audit(ROOT/'dist'))
 
