@@ -746,3 +746,32 @@ main .button:not(.hero .button):focus-visible{outline-offset:4px;outline-width:3
 @media(max-width:1020px){.masthead .brand>span{font-size:1.25rem}}
 @media(max-width:540px){.masthead .brand>span{font-size:1.12rem}}
 @media(max-width:360px){.masthead .brand>span{font-size:1.03rem}}
+
+/* V17 / understated dimensional accents, with the approved brand and hero intact. */
+.services-intro-grid{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,.78fr);gap:clamp(28px,5.2vw,70px);align-items:center}
+.services-intro-copy h1{margin:0 0 20px;max-width:17ch;text-wrap:balance}
+.services-intro-copy>p:not(.eyebrow){max-width:54ch;font-size:clamp(1rem,1.38vw,1.18rem);line-height:1.65}
+.services-intro-copy>.button{margin-top:24px}
+.austin-card-stage{position:relative;perspective:1100px;padding:10px 0 14px;isolation:isolate;min-width:0}
+.austin-card-stage::before{content:"";position:absolute;inset:15% 3% 2%;z-index:-1;background:radial-gradient(ellipse at center,#48705224,transparent 72%);filter:blur(21px)}
+.austin-card{position:relative;aspect-ratio:1.5;max-width:490px;margin-inline:auto;border:1px solid #d5e0d6;border-radius:11px;background:#f8fbf8;overflow:hidden;box-shadow:0 22px 45px #1d36281c,0 3px 10px #1c332817,0 1px 0 #fff inset;transform:rotateY(-4deg) rotateX(2deg);transition:transform .5s cubic-bezier(.22,.75,.25,1),box-shadow .5s;isolation:isolate}
+.austin-card-photo{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#f8fbf8ef 0%,#f8fbf8b0 25%,#f8fbf81a 68%,#f8fbf8b8 100%),url('/assets/austin-waterfront.webp') center 54%/cover no-repeat}
+.austin-card-brand{position:absolute;top:clamp(15px,2vw,27px);left:clamp(16px,2.2vw,29px);display:flex;gap:9px;align-items:center;font:700 clamp(.88rem,1.1vw,1.05rem)/1.2 Manrope,Inter,sans-serif;color:var(--ink);letter-spacing:-.025em}
+.austin-card-brand img{width:31px;height:31px}
+.austin-card-caption{position:absolute;bottom:15px;right:17px;display:flex;align-items:center;gap:7px;background:#ffffffd9;border:1px solid #ffffffdd;border-radius:4px;padding:7px 10px;font:400 .72rem/1 'DM Mono',monospace;color:#264630;box-shadow:0 2px 9px #162c2010}
+.austin-pin{width:7px;height:7px;border:2px solid #13743b;border-radius:50%;display:block}
+.austin-about{border-radius:8px;border:1px solid #414c46;border-bottom:3px solid var(--green);box-shadow:0 16px 36px #202a2520;background:linear-gradient(180deg,#191b25ef,#191b25ad 50%,#191b25df),url('/assets/austin-waterfront.webp') center 56%/cover no-repeat}
+.austin-about::before{opacity:.12}
+.austin-about>img{filter:drop-shadow(0 8px 18px #08140950)}
+.approach-hero .intro-bottom{flex-direction:column;align-items:flex-start;gap:22px}
+/* Nearly-flat surfaces gain depth only when interacted with. */
+@media(hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .austin-card-stage:hover .austin-card{transform:translateY(-5px) rotateY(2deg) rotateX(-2deg);box-shadow:0 30px 54px #1d362823,0 5px 12px #1c33281b}
+ main .button.primary,.navcta{transition:background .18s,color .18s,box-shadow .22s,transform .22s}
+ main .button.primary:hover,.navcta:hover{transform:translateY(-2px);box-shadow:0 6px 15px #0b462b28}
+ .disciplines article,.engagement-grid article{transition:background .22s}
+ .disciplines article:hover,.engagement-grid article:hover{background:#f3f8f3}
+}
+@media(max-width:800px){.services-intro-grid{grid-template-columns:minmax(0,1fr);gap:24px}.austin-card-stage{max-width:490px;width:100%;padding:0;margin:0}.austin-card{transform:none;aspect-ratio:1.85;max-width:none}.services-intro-copy h1{margin-bottom:15px}.services-intro-copy>.button{margin-top:19px}}
+@media(max-width:540px){.austin-card-stage{max-width:100%}.austin-card{aspect-ratio:2.04;border-radius:7px;box-shadow:0 12px 27px #1d36281a}.austin-card-brand img{width:25px;height:25px}.austin-card-caption{bottom:9px;right:10px;font-size:.64rem;padding:6px 8px}.austin-about{border-radius:5px}}
+@media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.austin-card,.austin-card-stage:hover .austin-card{transform:none;transition:none}.austin-card-stage::before{filter:none}}
