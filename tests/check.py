@@ -46,8 +46,8 @@ def audit(d):
    assert all(i in IDS for i in parse_qs(u.query).get('interest',[]))
    count+=1
  assert len([a for k,a in trees['about/index.html'].tags if k=='img' and a.get('src','').startswith('/assets/team-')])==4
- assert 'hypothetical commercial situations' in files['work/index.html'].read_text()
- assert 'not past client engagements' in files['work/index.html'].read_text()
+ assert 'hypothetical commercial situations' not in files['work/index.html'].read_text()
+ assert 'pending approval for publication' in files['work/index.html'].read_text()
  assert 'noindex' in files['_headers'].read_text()
  assert files['robots.txt'].read_text().strip()=='User-agent: *\nDisallow:'
  assert 'prefers-reduced-motion' in files['assets/site.css'].read_text()
@@ -58,7 +58,7 @@ def audit(d):
  assert '.hero-glyph' in css and 'animation:none!important;transform:none!important' in css and 'mask-image:linear-gradient(to bottom' in css
  assert files['index.html'].read_text().count('class="hero-glyph"')==54 and 'hero-monograms' in files['index.html'].read_text()
  assert motif.count('<use href="#monogram"')==5 and 'width="168" height="182"' in motif
- assert 'A listing is not an integration' in files['index.html'].read_text()
+ assert 'Featured case study' in files['index.html'].read_text() and 'A listing is not an integration' in files['work/index.html'].read_text()
  assert 'client-owned commercial workflow' in files['index.html'].read_text()
  assert all('$' not in files[name].read_text() for name in PAGES)
  for name,f in files.items():

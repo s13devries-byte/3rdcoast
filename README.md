@@ -11,7 +11,7 @@ python3 src/build.py
 python3 -m http.server 8080 --directory dist
 ```
 
-Open http://localhost:8080. The seven visitor pages are home, services, approach, use cases, editorial case study preview, about, and contact. Use cases are explicitly hypothetical illustrations. The case study preview contains generic process copy only; client-specific identity, results, and downloadable case study are intentionally excluded pending release approval. The contact action links to the existing company's public contact form; the concept does not collect, send or store inquiries.
+Open http://localhost:8080. The seven visitor pages are home, services, approach, case study, a compatibility URL for the editorial case study preview, about, and contact. The case study preview contains generic process copy only; client-specific identity, results, and downloadable case study are intentionally excluded pending release approval. The contact action links to the existing company's public contact form; the concept does not collect, send or store inquiries.
 
 ## Netlify
 
