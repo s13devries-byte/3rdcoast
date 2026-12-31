@@ -1,31 +1,49 @@
-# 3rd Coast Solutions — website concept
+# 3rd Coast Solutions | Search-ready website concept
 
-A responsive, eight-page static concept for reviewing the 3rd Coast Solutions website direction. The Signature editorial design features a restrained fine-outline monogram field adapted from the printed Signature cover, subtle decorative motion, and a reduced-motion static alternative, the precisely restored, resolution-independent official brand mark, and locally hosted OFL-licensed Manrope, Inter, Space Grotesk and DM Mono fonts. No runtime services, tracking, lead collection, CDN assets, or database required.
+This static site keeps the dark navigation, established brand, locally hosted fonts and public-safe case study edition. It collects no inquiries, runs no analytics or remote scripts, and requires no API keys. Build with Python 3.9+.
 
-## Preview
-
-Python 3.9+:
+## Preview (default)
 
 ```sh
 python3 src/build.py
 python3 -m http.server 8080 --directory dist
 ```
 
-Open http://localhost:8080. The eight visitor pages are home, services, approach, case study, a compatibility URL for the editorial case study preview, hosted two-page reader, about, and contact. The case study preview contains generic process copy only; client-specific identity, results, and the full named case study are intentionally excluded pending release approval. The reader and downloadable PDF use public-safe editorial preview artwork only. The contact action links to the existing company's public contact form; the concept does not collect, send or store inquiries.
+The 10 content pages include two buyer-facing service pages and a decision guide. The old `/work/case-study/` URL redirects **exactly** to `/work/` on Netlify, with a portable HTML redirect for static hosts; `/work/case-study/read/` is still a separate reader and download. The generic PDF, page art and matching selectable HTML are for review. Do not replace them with unapproved client claims.
 
-## Netlify
+Every default build sets page robots metadata and a global Netlify `X-Robots-Tag` to noindex, nofollow, noarchive. Crawling is allowed so robots can see the directives. Preview has no sitemap, canonical URLs or search submission. **Noindex is not access control**; keep confidential material elsewhere. Open Graph uses a branded 1200×630 social image. No third-party beacon or speculative schema.
 
-The included `netlify.toml` runs `python3 src/build.py` and publishes only `dist`. A manual static deploy can use the contents of the built dist folder. No keys or other configuration are required. Every page, plus the Netlify response-header file, requests no search indexing while the concept is shared for review.
+## Approved production build (never automatic)
 
-## Edit and verify
+Only after the real corporate host and inquiry destination are verified by the owner and ready for the cutover, run **locally** with a separate output directory. Set the placeholders to the exact approved production hostname (apex or www) and verified external intake URL. This build command performs no DNS changes, deployment, Search Console submission or inquiry submission:
 
-- `src/build.py`: page templates, shared navigation, public-facing copy and service menu.
-- `src/assets/signature.svg`: original, staggered outline monograms from the brand mark.
-- `src/assets/site.css`: layout, responsive styling, motion and typography.
-- `src/assets/site.js`: progressive-enhancement navigation, details expansion and whitelisted contact interest.
-- Assets and font licenses are bundled in `src/assets/`.
+```sh
+export VERIFIED_HOST='<verified corporate hostname>'
+export VERIFIED_INTAKE='<verified HTTPS intake URL on a distinct host>'
+python3 src/build.py --production \
+  --canonical-origin "https://$VERIFIED_HOST" --verified-domain "$VERIFIED_HOST" \
+  --contact-url "$VERIFIED_INTAKE" --verified-contact-url "$VERIFIED_INTAKE" \
+  --output-dir /tmp/3cs-production-review
+```
 
-Run `python3 tests/check.py` for the clean-build and link/privacy checks. Run `node tests/interactions.cjs` (Node 18+) for the navigation and service interaction tests. Use a real browser to review visual changes before publishing.
+These flags record the operator’s prior verification, not automatic ownership verification. The build rejects the old homepage contact anchor, same-domain self-links, wrong domains, incomplete verification, Netlify non-production contexts, and production output to preview `dist/`. Test the real intake funnel before publishing. If there is a genuine new in-site form, implement and test it separately rather than bypassing the guard.
 
-Before replacing a production site, approve final brand copy and service scope, verify case-study claims and usage permissions, configure the final contact route and privacy disclosures, test on multiple browsers and devices, and explicitly update indexing directives. This concept makes no changes to company hosting or DNS.
+Production emits self-canonicals, Open Graph URLs, Organization/WebSite and breadcrumb data and an HTTPS sitemap for indexable pages. The case-study preview, reader, PDF and preview art remain excluded until client release is cleared. In Netlify, set the primary domain and alternate-host redirects before launch. Verify the deployed redirects, canonical, robots and sitemap on the final domain. Use Search Console and Bing Webmaster Tools only after ownership/approval; traffic or AI placement cannot be guaranteed.
 
+## Source and checks
+
+- `src/build.py`: routes, page templates and shared navigation.
+- `src/search.py`: index policy, metadata, breadcrumb hierarchy, structured data, sitemap and redirect.
+- `src/buyer_pages.py`: service/decision-guide content.
+- `src/services_faq.html` and `src/reader_text.html`: accessible static buyer answers and case study text.
+- `src/assets/`: font licenses, styles, artwork and public assets only. No trackers, credentials, reviews or invented results.
+- Netlify's existing build definition continues to publish **only the preview** by default.
+
+```sh
+python3 src/build.py
+python3 tests/check.py
+python3 tests/search_checks.py
+node tests/interactions.cjs
+```
+
+Search tests use isolated temporary directories and a mock external intake URL for a simulated production build; they do not publish it. Production approval, real intake testing, analytics/privacy decisions, additional case-study permissions and final browser QA on the deployed domain are separate launch gates.

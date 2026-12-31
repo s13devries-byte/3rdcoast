@@ -5,7 +5,7 @@ from urllib.parse import urlsplit, unquote, parse_qs
 from collections import Counter
 import shutil, tempfile, subprocess, sys
 ROOT=Path(__file__).resolve().parents[1]
-PAGES={'index.html',*(s+'/index.html' for s in ('services','approach','work','about','contact','work/case-study','work/case-study/read'))}
+PAGES={'index.html',*(s+'/index.html' for s in ('services','approach','work','about','contact','work/case-study','work/case-study/read','services/partner-channel-development','services/outsourced-business-development','insights/referral-vs-integration'))}
 IDS={'growth-strategy','channel-development','direct-gtm','partner-launch','embedded-team','ai-enablement'}
 class Tree(HTMLParser):
  def __init__(self):
@@ -25,6 +25,9 @@ def audit(d):
   assert c['h1']==c['main']==1 and c['form']==0,name
   assert path.read_text().split('</head>')[0].count('<title>')==1
   assert any(k=='meta' and a.get('name')=='robots' and 'noindex' in a.get('content','') for k,a in t.tags)
+  if name=='work/case-study/index.html':
+   assert any(k=='meta' and a.get('http-equiv')=='refresh' and a.get('content')=='0;url=/work/' for k,a in t.tags)
+   continue
   assert any(k=='a' and a.get('href')=='#main-content' for k,a in t.tags)
   assert all('alt' in a and 'width' in a and 'height' in a for k,a in t.tags if k=='img')
   assert not any(a.get('src','').startswith(('http:','https:','//')) for k,a in t.tags)
@@ -65,7 +68,7 @@ def audit(d):
   assert not any(seg.startswith('.') or seg.startswith('__') for seg in f.relative_to(d).parts)
   if f.suffix in ('.html','.css','.js','.svg'):assert '/workspace/' not in f.read_text(),name
  assert not (d/'review').exists()
- preview=files['work/case-study/index.html'].read_text()
+ preview=files['work/index.html'].read_text()
  assert 'pending approval for publication' in preview and 'not a statement of client performance' in preview and 'case-document-stage' in preview
  reader=files['work/case-study/read/index.html'].read_text()
  assert 'case-study-preview-1.webp' in reader and 'case-study-preview-2.webp' in reader and '3rd-Coast-Case-Study-Preview.pdf' in reader and 'download' in reader
@@ -78,6 +81,6 @@ with tempfile.TemporaryDirectory(prefix='coast-build-test-') as path:
  first=audit(t/'dist')
  subprocess.run([sys.executable,str(t/'src/build.py')],check=True,stdout=subprocess.DEVNULL)
  assert first==audit(t/'dist')
- print(f'PASS: eight page clean reproducible build; {first[0]} files and {first[1]} local links/assets; no collection, no hidden page, no external script, noindex and clear concept label.')
+ print(f'PASS: clean reproducible build: ten content pages + one legacy redirect; {first[0]} files and {first[1]} local links/assets; no collection, no hidden page, no external script, noindex and clear concept label.')
 if (ROOT/'dist').exists(): print('Current dist:',audit(ROOT/'dist'))
 

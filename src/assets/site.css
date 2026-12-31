@@ -895,3 +895,23 @@ main .button.primary:hover,main .button.primary:focus-visible,#site-nav .navcta:
 .case-reader-end>a:first-child{font-size:.89rem;font-weight:700;color:var(--deep)}
 @media(max-width:800px){.case-document-link{justify-self:start;margin-inline:0;width:min(300px,100%)}.case-document-open{justify-content:flex-start;margin-left:2px}.case-reader-toolbar{align-items:start}}
 @media(max-width:540px){.case-reader-toolbar{grid-template-columns:1fr;gap:12px}.case-reader-toolbar .button{justify-self:start}.case-reader-pages{gap:17px}.case-reader .shell{width:calc(100% - 20px)}.case-reader-toolbar,.case-reader-end{padding-inline:9px}.case-reader-toolbar h1{max-width:23ch}.case-hero-actions{gap:9px}.case-hero-actions .button{min-height:45px;padding-inline:13px;font-size:.82rem}}
+
+/* The visual reader and its selectable HTML companion share one public-safe edition. */
+.reader-text {max-width: 860px; margin: 0 auto 2rem; color: #21232f; background: #fff; border: 1px solid #d8ded9; border-radius: 4px;}
+.reader-text summary {color: #14672f; padding: 1rem 1.25rem; font-weight: 700; cursor:pointer; text-decoration: underline; text-underline-offset:.18em;}
+.reader-text summary:focus-visible,.buyer-q-grid a:focus-visible{outline: 2px solid #14672f; outline-offset:2px;}
+.reader-prose{max-width:73ch;padding:0 clamp(1rem,3vw,2.5rem) 2rem;line-height:1.65}
+.reader-prose h2{font-size:clamp(1.6rem,3vw,2.3rem)}.reader-prose h3{font-size:1.32rem;margin:1.75rem 0 .6rem}.reader-prose h4,.reader-prose dt{font-weight:700;margin:1.15rem 0 .3rem}
+.reader-prose dd{margin:0}.reader-prose p,.reader-prose li,.reader-prose dd{font-size:1rem}
+.service-questions {background:#f7f8f6;color:#21232f}.service-questions h2{font-size:clamp(1.7rem,3vw,2.6rem)}
+.buyer-q-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(2rem,6vw,5rem);margin-top:1.7rem}.buyer-q-grid article{border-top:1px solid #becac2;padding:1.3rem 0 .6rem}.buyer-q-grid h3{font-size:clamp(1.06rem,2vw,1.28rem);line-height:1.4}.buyer-q-grid p{max-width:61ch;line-height:1.65}.buyer-q-grid a{color:#14672f;text-decoration:underline;text-underline-offset:.16em}
+@media(max-width:700px){.buyer-q-grid{grid-template-columns:1fr}}
+.breadcrumb{background:#f5f6f3;border-top:1px solid #d7dcd7;padding:.85rem 0;color:#4c5551;font-size:.83rem}.breadcrumb ol{display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;list-style:none;padding-inline-start:0}.breadcrumb li+li:before{content:"/";margin-right:.45rem;color:#728278}.breadcrumb a{color:inherit;text-underline-offset:.16em}.breadcrumb [aria-current]{font-weight:700}
+.buyer-intro{border-bottom:1px solid #c7d2c9;background:linear-gradient(115deg,#f8f9f7,#f2f5f1);padding:clamp(2.8rem,6vw,5rem) 0}
+.buyer-intro h1{font-family:Manrope,Arial,sans-serif;max-width:19ch;font-size:clamp(2.35rem,5.2vw,4.1rem);line-height:1.04;letter-spacing:-.045em;margin:1rem 0 1.25rem}.buyer-intro .buyer-lead{font-size:clamp(1rem,1.8vw,1.24rem);max-width:66ch;line-height:1.55;margin:0 0 1.45rem;color:#383c49}
+.buyer-content{padding-block:1.5rem 3.8rem}.buyer-block{display:grid;grid-template-columns:minmax(0, .73fr) minmax(0,1.25fr);gap:clamp(2rem,6vw,6rem);padding:clamp(1.9rem,4vw,3.4rem) 0;border-bottom:1px solid #cad2cc}
+.buyer-section-head>span{font-size:.83rem;letter-spacing:.12em;font-weight:700;color:#14672f}.buyer-section-head h2{font-family:Manrope,Arial,sans-serif;font-size:clamp(1.45rem,2.5vw,2.15rem);letter-spacing:-.035em;line-height:1.15;margin:.5rem 0}
+.buyer-section-copy>*:first-child,.buyer-facts{margin-top:0}.buyer-section-copy{line-height:1.6;max-width:73ch}.buyer-facts>div+div,.buyer-answers section+section{margin-top:1.2rem}.buyer-facts dt,.buyer-answers h3{font-weight:700;font-size:1.08rem;line-height:1.4;margin:0 0 .25rem}.buyer-facts dd,.buyer-answers p{margin:0;color:#424953}.buyer-section-copy a,.buyer-related a,.research-note p a{color:#14672f;text-underline-offset:.15em}
+.research.dark .research-note p a{color:#9be0b1}
+.buyer-related{padding-block:1.7rem}.buyer-related ul{display:flex;flex-wrap:wrap;gap:.6rem 2rem;padding:0;margin:.7rem 0 0;list-style:none}.buyer-related a{font-weight:650}.buyer-discover{padding:.3rem 0 1.25rem}.buyer-related a:focus-visible,.buyer-section-copy a:focus-visible{outline:2px solid #14672f;outline-offset:2px}
+@media(max-width:740px){.buyer-block{grid-template-columns:1fr;gap:.65rem}.buyer-related ul{flex-direction:column}.buyer-intro h1{max-width:22ch}.buyer-intro{padding-block:2.5rem}}
