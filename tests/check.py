@@ -5,7 +5,7 @@ from urllib.parse import urlsplit, unquote, parse_qs
 from collections import Counter
 import shutil, tempfile, subprocess, sys
 ROOT=Path(__file__).resolve().parents[1]
-PAGES={'index.html',*(s+'/index.html' for s in ('services','approach','work','about','contact','work/case-study'))}
+PAGES={'index.html',*(s+'/index.html' for s in ('services','approach','work','about','contact','work/case-study','work/case-study/read'))}
 IDS={'growth-strategy','channel-development','direct-gtm','partner-launch','embedded-team','ai-enablement'}
 class Tree(HTMLParser):
  def __init__(self):
@@ -67,6 +67,9 @@ def audit(d):
  assert not (d/'review').exists()
  preview=files['work/case-study/index.html'].read_text()
  assert 'pending approval for publication' in preview and 'not a statement of client performance' in preview and 'case-document-stage' in preview
+ reader=files['work/case-study/read/index.html'].read_text()
+ assert 'case-study-preview-1.webp' in reader and 'case-study-preview-2.webp' in reader and '3rd-Coast-Case-Study-Preview.pdf' in reader and 'download' in reader
+ assert 'case-document-link' in preview and '/work/case-study/read/' in preview
  assert all(term not in files[name].read_text() for name in PAGES for term in ('360 Legal','Swyft Filings','Trademark Engine','SixFifty','Paychex','$2.16M','$1.9M','$769K'))
  return len(files),count
 with tempfile.TemporaryDirectory(prefix='coast-build-test-') as path:
@@ -75,6 +78,6 @@ with tempfile.TemporaryDirectory(prefix='coast-build-test-') as path:
  first=audit(t/'dist')
  subprocess.run([sys.executable,str(t/'src/build.py')],check=True,stdout=subprocess.DEVNULL)
  assert first==audit(t/'dist')
- print(f'PASS: seven page clean reproducible build; {first[0]} files and {first[1]} local links/assets; no collection, no hidden page, no external script, noindex and clear concept label.')
+ print(f'PASS: eight page clean reproducible build; {first[0]} files and {first[1]} local links/assets; no collection, no hidden page, no external script, noindex and clear concept label.')
 if (ROOT/'dist').exists(): print('Current dist:',audit(ROOT/'dist'))
 
