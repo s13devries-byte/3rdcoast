@@ -6,7 +6,7 @@
 @font-face{font-family:'DM Mono';src:url('/assets/dm-mono-regular.ttf') format('truetype');font-weight:400;font-display:swap}
 :root{
  --char:#20222e;--dark:#191b25;--dark2:#21232f;--paper:#fafbf9;--white:#fff;
- --green:#00bc28;--mint:#91dea1;--deep:#12642d;--ink:#20222e;--text:#2c303b;
+ --green:#00ba28;--mint:#91dea1;--deep:#12642d;--ink:#20222e;--text:#2c303b;
  --muted:#5e646c;--light:#dce1e3;--light-muted:#bbc2c4;--rule:#d4d9d7;
  --dark-rule:#3a3d46;--max:1220px;--gutter:clamp(22px,5.5vw,92px);
  --ease:cubic-bezier(.22,.7,.2,1);color-scheme:light
@@ -449,7 +449,7 @@ body{background:var(--paper)}
 /* V6 / user-directed correction
    Original dark navigation, restrained type, individually moving brand marks.
    No art scene, no skyline; motion belongs to the visible exact outline glyphs. */
-:root{--max:1240px;--paper:#f7f8f5;--dark:#191b25;--char:#20222e;--green:#00bc28;--mint:#91dea1}
+:root{--max:1240px;--paper:#f7f8f5;--dark:#191b25;--char:#20222e;--green:#00ba28;--mint:#91dea1}
 .masthead{background:var(--dark);color:white}
 .navinner{height:82px;border-bottom:1px solid #3d4049;gap:24px}
 .masthead .brand>span{color:white;font-size:clamp(1.03rem,1.42vw,1.28rem)}
@@ -775,3 +775,18 @@ main .button:not(.hero .button):focus-visible{outline-offset:4px;outline-width:3
 @media(max-width:800px){.services-intro-grid{grid-template-columns:minmax(0,1fr);gap:24px}.austin-card-stage{max-width:490px;width:100%;padding:0;margin:0}.austin-card{transform:none;aspect-ratio:1.85;max-width:none}.services-intro-copy h1{margin-bottom:15px}.services-intro-copy>.button{margin-top:19px}}
 @media(max-width:540px){.austin-card-stage{max-width:100%}.austin-card{aspect-ratio:2.04;border-radius:7px;box-shadow:0 12px 27px #1d36281a}.austin-card-brand img{width:25px;height:25px}.austin-card-caption{bottom:9px;right:10px;font-size:.64rem;padding:6px 8px}.austin-about{border-radius:5px}}
 @media(hover:none),(pointer:coarse),(prefers-reduced-motion:reduce){.austin-card,.austin-card-stage:hover .austin-card{transform:none;transition:none}.austin-card-stage::before{filter:none}}
+
+/* V18 / preserve the original lockup, give its letterforms a little more presence. */
+.masthead .brand{gap:11px}
+.masthead .brand>span{font-size:clamp(1.29rem,1.96vw,1.69rem);letter-spacing:-.042em;line-height:1.2}
+.masthead .brand-numeral{margin-right:.045em;vertical-align:-.065em}
+.masthead .brand-suffix{font-size:.97em;color:#f1f3f5;letter-spacing:-.035em}
+@media(max-width:1020px){.masthead .brand>span{font-size:1.32rem}}
+@media(max-width:800px){.masthead .brand>span{font-size:1.32rem}}
+@media(max-width:540px){.masthead .brand>span{font-size:1.18rem}.masthead .brand{gap:8px}}
+@media(max-width:360px){.masthead .brand>span{font-size:1.03rem}.masthead .brand{gap:6px}}
+
+/* V19 / optical lettering adjustment, not a redesign. */
+.masthead .brand-ordinal{font-size:.94em;letter-spacing:-.062em;vertical-align:.025em;margin-right:.005em}
+.masthead .brand-numeral{margin-right:.022em}
+.masthead .brand-suffix{font-size:.97em;color:#edf0f4;letter-spacing:-.037em}
