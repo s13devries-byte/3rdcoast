@@ -730,3 +730,10 @@ main .button:not(.hero .button):focus-visible{outline-offset:4px;outline-width:3
 @media(max-width:800px){.team-intro{grid-template-columns:1fr;gap:13px}.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}.team-member h3{font-size:1.35rem}.team-bio{font-size:.92rem}}
 @media(max-width:420px){.team-grid{gap:23px 13px}.team-member h3{font-size:1.06rem}.team-link{width:30px;height:30px}.team-role{font-size:.77rem}.team-bio{font-size:.86rem}.team-member-info{margin-top:12px;gap:4px}}
 @media(prefers-reduced-motion:reduce){.team-photo img,.team-link{transition:none!important}.team-member:hover .team-photo img{transform:none}}
+
+/* Wordmark refinement: same mark dimensions, slightly more presence in the text. */
+.masthead .brand>span{font-size:clamp(1.1rem,1.54vw,1.39rem);letter-spacing:-.038em}
+.masthead .brand-numeral{color:var(--green);font-family:'Space Grotesk',Manrope,Inter,sans-serif;font-weight:700}
+@media(max-width:1020px){.masthead .brand>span{font-size:1.17rem}}
+@media(max-width:540px){.masthead .brand>span{font-size:1.08rem}}
+@media(max-width:360px){.masthead .brand>span{font-size:1rem}}
