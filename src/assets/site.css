@@ -6,7 +6,7 @@
 @font-face{font-family:'DM Mono';src:url('/assets/dm-mono-regular.ttf') format('truetype');font-weight:400;font-display:swap}
 :root{
  --char:#20222e;--dark:#191b25;--dark2:#21232f;--paper:#fafbf9;--white:#fff;
- --green:#00bf29;--mint:#91dea1;--deep:#12642d;--ink:#20222e;--text:#2c303b;
+ --green:#00bc28;--mint:#91dea1;--deep:#12642d;--ink:#20222e;--text:#2c303b;
  --muted:#5e646c;--light:#dce1e3;--light-muted:#bbc2c4;--rule:#d4d9d7;
  --dark-rule:#3a3d46;--max:1220px;--gutter:clamp(22px,5.5vw,92px);
  --ease:cubic-bezier(.22,.7,.2,1);color-scheme:light
@@ -449,7 +449,7 @@ body{background:var(--paper)}
 /* V6 / user-directed correction
    Original dark navigation, restrained type, individually moving brand marks.
    No art scene, no skyline; motion belongs to the visible exact outline glyphs. */
-:root{--max:1240px;--paper:#f7f8f5;--dark:#191b25;--char:#20222e;--green:#00bf29;--mint:#91dea1}
+:root{--max:1240px;--paper:#f7f8f5;--dark:#191b25;--char:#20222e;--green:#00bc28;--mint:#91dea1}
 .masthead{background:var(--dark);color:white}
 .navinner{height:82px;border-bottom:1px solid #3d4049;gap:24px}
 .masthead .brand>span{color:white;font-size:clamp(1.03rem,1.42vw,1.28rem)}
