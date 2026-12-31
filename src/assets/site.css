@@ -709,3 +709,24 @@ main .button:not(.hero .button):focus-visible{outline-offset:4px;outline-width:3
 .hero-mobile-headbreak{display:none}
 @media(min-width:801px){.hero h1{font-size:clamp(2.73rem,5.15vw,4.43rem)}}
 @media(max-width:650px){.hero-mobile-headbreak{display:inline}.hero-desktop-headbreak{display:none}}
+
+/* Team / restrained editorial portrait grid, using the original supplied portraits. */
+.team-section{background:#f6f8f5;border-top:1px solid #d9e1d9}
+.team-intro{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,.76fr);gap:clamp(24px,4vw,55px);align-items:end;margin-bottom:clamp(25px,3vw,40px)}
+.team-intro h2{margin:0;max-width:21ch}
+.team-intro>p{margin:0;max-width:42ch;line-height:1.65}
+.team-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,26px)}
+.team-member{display:flex;flex-direction:column;min-width:0}
+.team-photo{display:block;aspect-ratio:1/1;overflow:hidden;background:#e8ebe7;isolation:isolate;border:1px solid #d8ddd8;border-radius:3px}
+.team-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 50%;filter:saturate(.88);transition:filter .25s ease,transform .3s ease}
+.team-member:hover .team-photo img{filter:saturate(1);transform:scale(1.018)}
+.team-member-info{display:flex;gap:8px;justify-content:space-between;align-items:flex-start;margin-top:17px}
+.team-member h3{font-size:clamp(1.05rem,1.65vw,1.35rem);line-height:1.2;letter-spacing:-.022em;margin:0 0 5px}
+.team-role{color:#116833;font-size:.86rem;font-weight:700;line-height:1.4;margin:0}
+.team-bio{font-size:.93rem;line-height:1.55;margin:13px 0 0;color:#3a414a;max-width:32ch}
+.team-link{flex:none;width:36px;height:36px;display:grid;place-items:center;color:#176039;background:transparent;border:1px solid #b7c9b9;border-radius:3px;transition:color .18s ease,background .18s ease}
+.team-link:hover{color:#fff;background:#116833;border-color:#116833}
+.team-link:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+@media(max-width:800px){.team-intro{grid-template-columns:1fr;gap:13px}.team-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}.team-member h3{font-size:1.35rem}.team-bio{font-size:.92rem}}
+@media(max-width:420px){.team-grid{gap:23px 13px}.team-member h3{font-size:1.06rem}.team-link{width:30px;height:30px}.team-role{font-size:.77rem}.team-bio{font-size:.86rem}.team-member-info{margin-top:12px;gap:4px}}
+@media(prefers-reduced-motion:reduce){.team-photo img,.team-link{transition:none!important}.team-member:hover .team-photo img{transform:none}}

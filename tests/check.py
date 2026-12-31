@@ -37,7 +37,7 @@ def audit(d):
   for tag,ref in t.refs:
    u=urlsplit(ref)
    if u.scheme:
-    assert u.scheme=='https' and u.netloc=='3rdcoastsolutions.com',ref
+    assert u.scheme=='https' and (u.netloc=='3rdcoastsolutions.com' or (name=='about/index.html' and ref in {'https://www.linkedin.com/in/andrew-barton-2b04a2123/','https://www.linkedin.com/in/rebein/','https://www.linkedin.com/in/seth-devries/','https://www.linkedin.com/in/grantljohnson/'})),ref
     continue
    p=(d/u.path.lstrip('/')) if u.path.startswith('/') else ((files[name].parent/u.path) if u.path else files[name])
    if p.is_dir():p=p/'index.html'
@@ -45,6 +45,7 @@ def audit(d):
    if u.fragment and str(p).endswith('.html'):assert unquote(u.fragment) in trees[str(p.relative_to(d))].ids,(name,ref)
    assert all(i in IDS for i in parse_qs(u.query).get('interest',[]))
    count+=1
+ assert len([a for k,a in trees['about/index.html'].tags if k=='img' and a.get('src','').startswith('/assets/team-')])==4
  assert 'hypothetical commercial situations' in files['work/index.html'].read_text()
  assert 'not past client engagements' in files['work/index.html'].read_text()
  assert 'noindex' in files['_headers'].read_text()
