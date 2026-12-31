@@ -790,3 +790,14 @@ main .button:not(.hero .button):focus-visible{outline-offset:4px;outline-width:3
 .masthead .brand-ordinal{font-size:.94em;letter-spacing:-.062em;vertical-align:.025em;margin-right:.005em}
 .masthead .brand-numeral{margin-right:.022em}
 .masthead .brand-suffix{font-size:.97em;color:#edf0f4;letter-spacing:-.037em}
+
+/* V20 / barely perceptible depth on the existing green CTA surfaces. */
+:root{--cta-end:#00a826;--cta-hover-start:#05be2b;--cta-hover-end:#00ad26}
+main .button.primary,#site-nav .navcta,#site-nav .navcta[aria-current=page]{
+ background-color:var(--green);
+ background-image:linear-gradient(145deg,var(--green) 0%,var(--cta-end) 100%);
+ border-color:var(--cta-end);color:var(--dark);border-radius:5px;
+}
+main .button.primary:hover,main .button.primary:focus-visible,#site-nav .navcta:hover,#site-nav .navcta:focus-visible{
+ background-color:var(--green);background-image:linear-gradient(145deg,var(--cta-hover-start) 0%,var(--cta-hover-end) 100%);border-color:var(--cta-hover-end);color:var(--dark);
+}
