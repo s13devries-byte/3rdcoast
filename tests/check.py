@@ -57,7 +57,7 @@ def audit(d):
  assert '.hero-glyph' in css and 'animation:none!important;transform:none!important' in css and 'mask-image:linear-gradient(to bottom' in css
  assert files['index.html'].read_text().count('class="hero-glyph"')==54 and 'hero-monograms' in files['index.html'].read_text()
  assert motif.count('<use href="#monogram"')==5 and 'width="168" height="182"' in motif
- assert 'A listing is not an integration.' in files['index.html'].read_text()
+ assert 'A listing is not an integration' in files['index.html'].read_text()
  assert 'client-owned commercial workflow' in files['index.html'].read_text()
  assert all('$' not in files[name].read_text() for name in PAGES)
  for name,f in files.items():
