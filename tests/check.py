@@ -66,7 +66,7 @@ def audit(d):
   if f.suffix in ('.html','.css','.js','.svg'):assert '/workspace/' not in f.read_text(),name
  assert not (d/'review').exists()
  preview=files['work/case-study/index.html'].read_text()
- assert 'pending approval for publication' in preview and 'not a statement of client performance' in preview
+ assert 'pending approval for publication' in preview and 'not a statement of client performance' in preview and 'case-document-stage' in preview
  assert all(term not in files[name].read_text() for name in PAGES for term in ('360 Legal','Swyft Filings','Trademark Engine','SixFifty','Paychex','$2.16M','$1.9M','$769K'))
  return len(files),count
 with tempfile.TemporaryDirectory(prefix='coast-build-test-') as path:
